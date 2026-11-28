@@ -11,11 +11,11 @@ if (gate) for (const k of gate.record.kernels) { faces.push(k.clean === true); l
 const sealed = (wave1 ? Object.keys(wave1).filter((k) => /^T\d+$/.test(k)).map((k) => wave1[k].record) : []).concat(t11 ? [t11.record] : []);
 for (const r of sealed) { faces.push(r.verdict === 'pass'); labels.push(r.test + ' · sealed test · ' + r.verdict); }
 const building = document.querySelectorAll('#wave2 .tag.build').length;
-for (let i = 0; i < building; i++) { faces.push(false); labels.push('a part still in build · no button, no receipt yet · kept in red'); }
+for (let i = 0; i < building; i++) { faces.push('build'); labels.push('a part still in build · no button, no receipt yet · kept in gold'); }
 if (sealed.length) $('facet').textContent = sealed.filter((r) => r.verdict === 'pass').length + ' of ' + sealed.length + ' sealed tests pass · ' + building + ' parts still in build · point at the crystal';
 const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
 if (crystal && faces.length) {
-  crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i % faces.length] ? 1 : 3)));
+  crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i % faces.length] === 'build' ? 2 : faces[i % faces.length] ? 1 : 3)));
   crystal.onHover((i) => { $('facet').textContent = labels[i % labels.length]; });
   bindScroll(crystal, 0.9);
 }

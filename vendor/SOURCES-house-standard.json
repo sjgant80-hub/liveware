@@ -26,8 +26,8 @@
   {
    "path": "vendor/house/standard.mjs",
    "src": "src/standard.mjs",
-   "what": "the seven-rule ship gate",
-   "sha256": "5452b429ff224d76ef7be9b0e82b04094f62b6aa32a390a94b8aee64631b5335"
+   "what": "the seven-rule ship gate (from d2e9b79: H5 counts gold as unfinished shown)",
+   "sha256": "33a7485f58feefb26d8ff0c00313f924d5d8a3b79e769fc9500b769fc4395848"
   },
   {
    "path": "vendor/house/plain.mjs",

@@ -60,13 +60,13 @@ const killed = gate.kernels.reduce((a, k) => a + k.killed, 0), mutants = gate.ke
 const building = [...OLD.matchAll(/<h4>([^<]*?)\s*<span class="tag build">IN BUILD<\/span><\/h4>/g)].map((m) => m[1].trim());
 const inBuild = building.length;
 if (inBuild !== (OLD.match(/<span class="tag build">IN BUILD<\/span>/g) || []).length) throw new Error('a part in build has a heading this script cannot read');
-// the parts still in build are named in view, in red: an unfinished part is shown as one, never only counted
-const buildingHtml = `<div class="stack reveal" id="in-build">${building.map((t, i) => `<div class="srow red"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(t)}</b><span class="tag rd">in build · no button yet</span></div></div>`).join('')}</div>`;
+// the parts still in build are named in view, in gold: unfinished, not failed (red is kept for a test that failed)
+const buildingHtml = `<div class="stack reveal" id="in-build">${building.map((t, i) => `<div class="srow gold"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(t)}</b><span class="tag gd">in build · no button yet</span></div></div>`).join('')}</div>`;
 const ofN = (a, b, cls) => `<span class="${cls}">${fmt(a)}</span><span class="was" style="font-size:.42em"> of ${fmt(b)}</span>`;
 const receipts = [
   { n: ofN(passed, sealed.length, passed === sealed.length ? 'now' : 'bad'), lab: `sealed tests pass. Each was written down, with what would make it fail, before it was run. GitHub's machines run them on every change.`, src: 'receipts/wave1.json', what: 'the sealed receipts' },
   { n: ofN(killed, mutants, survived === 0 ? 'now' : 'bad'), lab: `planted breaks in its own code that its tests caught. ${baselined === 0 ? 'None were left.' : `The ${baselined === 1 ? 'one left changes nothing' : baselined + ' left change nothing'}, and the record says why.`}`, src: 'receipts/gate.json', what: 'the test of the tests' },
-  { n: `<span class="bad">${inBuild}</span>`, lab: 'parts are still being built, so they have no button and no receipt yet. Shown in red, never painted green.', src: '#wave2', what: 'the parts still in build' },
+  { n: `<span class="wait">${inBuild}</span>`, lab: 'parts are still being built, so they have no button and no receipt yet. Shown in gold, never painted green.', src: '#wave2', what: 'the parts still in build' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 

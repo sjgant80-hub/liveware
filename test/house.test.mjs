@@ -41,9 +41,11 @@ test('house · scripts and requests come from this site only, and the credit and
   const t = flat(html);
   for (const s of ['Powered by the Konomi architecture, created by Thomas Frumkin.', 'AI Native Solutions', 'Built by Kar', 'Support is agreed per deployment']) assert.ok(t.includes(s), s);
 });
-test('house · every part still in build is named before any fold, in a red row', () => {
+test('house · every part still in build is named before any fold, in a gold row (red is for failures only)', () => {
   const building = [...legacy.matchAll(/<h4>([^<]*?)\s*<span class="tag build">IN BUILD<\/span><\/h4>/g)].map((m) => m[1].trim());
   assert.ok(building.length > 0);
   let open = html.slice(html.indexOf('<body')); for (;;) { const t = open.replace(/<details\b(?:(?!<details\b)[\s\S])*?<\/details>/g, ' '); if (t === open) break; open = t; }
-  for (const b of building) assert.ok(open.includes(`<div class="srow red"><div class="d">`) && open.includes(`<b>${b.replace(/&/g, '&amp;')}</b><span class="tag rd">in build`), b);
+  for (const b of building) assert.ok(open.includes(`<b>${b.replace(/&/g, '&amp;')}</b><span class="tag gd">in build`), b);
+  assert.doesNotMatch(open, /class="srow red"/, 'no red row: nothing on this page has failed');
+  assert.match(open, /<span class="wait">\d+<\/span><\/div><div class="lab">parts are still being built/);
 });
