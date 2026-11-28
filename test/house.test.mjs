@@ -23,7 +23,8 @@ test('house · index.html is exactly what tools/build-house.mjs builds', () => {
 });
 test('house · nothing the old page said is lost, and every old id is still there (the switch is the one stated removal)', () => {
   const have = flat(html);
-  const lost = [...new Set(flat(legacy.slice(legacy.indexOf('<body')).replace(/<button class="theme" id="theme"[\s\S]*?<\/button>/, '')).split(' ').filter((w) => w.length > 3 && !have.includes(w)))];
+  // the two stated changes to the old words: the switch removed, and the footer's credit line corrected
+  const lost = [...new Set(flat(legacy.slice(legacy.indexOf('<body')).replace(/<button class="theme" id="theme"[\s\S]*?<\/button>/, '').replace('Built by Simon Gant, AI Native Solutions', 'Built by Kar for AI Native Solutions')).split(' ').filter((w) => w.length > 3 && !have.includes(w)))];
   assert.deepEqual(lost, [], 'the old page lost words');
   for (const m of legacy.matchAll(/\sid="([\w-]+)"/g)) if (m[1] !== 'theme') assert.match(html, new RegExp(`\\sid="${m[1]}"`), m[1]);
   assert.doesNotMatch(html, /id="theme"/);
@@ -48,4 +49,10 @@ test('house · every part still in build is named before any fold, in a gold row
   for (const b of building) assert.ok(open.includes(`<b>${b.replace(/&/g, '&amp;')}</b><span class="tag gd">in build`), b);
   assert.doesNotMatch(open, /class="srow red"/, 'no red row: nothing on this page has failed');
   assert.match(open, /<span class="wait">\d+<\/span><\/div><div class="lab">parts are still being built/);
+});
+test('house · the old footer names the same maker as the house: built by Kar for AI Native Solutions (the one corrected fact)', () => {
+  assert.ok(legacy.includes('Built by Simon Gant, AI Native Solutions'), 'the old page said it');
+  assert.ok(!html.includes('Built by Simon Gant'), 'no second maker on the page');
+  assert.ok(html.includes('Built by Kar for AI Native Solutions'));
+  assert.match(html, /the old footer’s credit line now matches the house’s|the old footer's credit line now matches the house's/);
 });

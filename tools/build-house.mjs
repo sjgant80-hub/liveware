@@ -24,7 +24,12 @@ const CREDIT = 'Powered by the Konomi architecture, created by Thomas Frumkin.';
 const SUPPLIER = '<a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>';
 
 // ---- the old page, taken apart (nothing is thrown away) ------------------------------------------------------------
-const OLD = read('page/legacy.html');
+// one factual fault in the old words, corrected and named in "what changed": the old footer named a different maker.
+// Simon's rule (public-name-is-kar, 11 Nov 2026): public credit lines read "built by Kar for AI Native Solutions";
+// Simon Gant is the licence holder (the LICENSE file is not touched).
+const BYLINE_OLD = 'Built by Simon Gant, AI Native Solutions', BYLINE_NEW = 'Built by Kar for AI Native Solutions';
+const OLD = read('page/legacy.html').replace(BYLINE_OLD, BYLINE_NEW);
+if (!read('page/legacy.html').includes(BYLINE_OLD)) throw new Error('the old footer no longer says ' + BYLINE_OLD);
 const pick = (re, what) => { const m = OLD.match(re); if (!m) throw new Error('page/legacy.html has no ' + what); return m; };
 const headOld = OLD.slice(OLD.indexOf('<meta charset'), OLD.indexOf('</head>'));
 const headKept = headOld.split('\n').filter((l) => l.trim() && !/<link rel="stylesheet" href="page\/app\.css">/.test(l)).join('\n');
@@ -216,6 +221,7 @@ ${boardGlass}</div></div>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
       <p>This page was rebuilt to the house standard, the layout every page of this estate now shares. Every part of the old page is below, one click away.</p>
+      <p>One fact in the old words was corrected: the old footer's credit line now matches the house's. It reads built by Kar for AI Native Solutions; Simon Gant is the licence holder.</p>
       <p>One thing was taken out: the switch between light and dark. This page is dark only. The page script changed by one character so it runs without it.</p>
       <p>The old page had a moving pattern behind everything. It is hidden now, so the only moving picture is the crystal at the top. The tests, the receipts and the code were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
