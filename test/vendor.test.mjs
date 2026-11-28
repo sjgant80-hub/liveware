@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
-const MANIFESTS = { 'vendor/SOURCES.json': 'sjgant80-hub/fall-kit', 'vendor/SOURCES-ai-first-company.json': 'sjgant80-hub/ai-first-company' };
+const MANIFESTS = { 'vendor/SOURCES.json': 'sjgant80-hub/fall-kit', 'vendor/SOURCES-ai-first-company.json': 'sjgant80-hub/ai-first-company', 'vendor/SOURCES-house-standard.json': 'sjgant80-hub/house-standard' };
 const sha = (p) => createHash('sha256').update(readFileSync(new URL(p, root))).digest('hex');
 const walk = (dir) => readdirSync(new URL(dir, root)).flatMap((n) => (statSync(new URL(dir + n, root)).isDirectory() ? walk(dir + n + '/') : [dir + n]));
 

@@ -19,7 +19,7 @@ const ratioStr = (x) => (x != null ? x.toFixed(2) + '×' : '—');
 (() => {
   const root = document.documentElement;
   try { const t = localStorage.getItem('lw-theme'); if (t) root.dataset.theme = t; } catch {}
-  $('theme').addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('lw-theme', root.dataset.theme); } catch {} });
+  $('theme')?.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('lw-theme', root.dataset.theme); } catch {} });
   const links = [...document.querySelectorAll('#tabs a')], secs = links.map((a) => document.querySelector(a.getAttribute('href')));
   const on = () => { let k = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); };
   addEventListener('scroll', on, { passive: true }); on();

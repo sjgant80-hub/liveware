@@ -2,13 +2,429 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Liveware — software that's alive, prove it yourself</title>
 <meta name="description" content="Liveware is one page where you verify a whole living software system in your own browser: a signed seed grows it, it defends itself, compresses losslessly, and meshes with a second tab — every claim a button, every button a receipt, and GitHub's runner reproduces the same answers. Nothing you run leaves your device.">
-<link rel="stylesheet" href="page/app.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338ffc6'/%3E%3Cg stroke='%232de0ff' stroke-width='1.5' fill='none'%3E%3Cpath d='M16 11V3M16 21v8M11 16H3M21 16h8M12 12 6 6M20 12l6-6M12 20l-6 6M20 20l6 6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles (page/app.css), for its own content only (scope() from the house standard) */
+.legacy{--bg: #05070a; --bg2: #0a0e14; --panel: rgba(16, 22, 30, 0.72); --panel-solid: #11161e; --ink: #e8f0f2; --soft: #93a3ad; --faint: #5c6b75; --line: rgba(120, 200, 180, 0.14); --spore: #38ffc6; --spore-dim: #1f8f78; --hypha: #2de0ff; --warn: #ffd166; --bad: #ff5d73; --ok: #38ffc6; --violet: #b98cff; --amber: #ffb470; --glow: 0 0 24px rgba(56, 255, 198, 0.28); --glow-soft: 0 0 14px rgba(45, 224, 255, 0.18); --r: 16px; --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;}
+#myc{position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block;}
+.legacy .veil{position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(1200px 700px at 70% -10%, rgba(45, 224, 255, 0.10), transparent 60%), radial-gradient(900px 600px at 10% 20%, rgba(56, 255, 198, 0.08), transparent 55%), linear-gradient(180deg, transparent 0%, var(--bg) 92%);}
+.legacy .wrap{max-width: 1120px; margin: 0 auto; padding: 0 24px;}
+@media (max-width: 760px){.legacy .wrap{padding: 0 16px;}}
+.legacy .brandbar{display: flex; align-items: center; gap: 14px;}
+.legacy .brandbar h1{font-size: 22px; letter-spacing: 0.18em; margin: 0; font-weight: 700;}
+.legacy .theme{margin-left: auto; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 16px;}
+.legacy .eyebrow{font-family: var(--mono); font-size: 12px; letter-spacing: 0.3em; color: var(--spore); margin: 0 0 14px;}
+.legacy .cta{display: flex; gap: 14px; flex-wrap: wrap; align-items: center;}
+.legacy .btn{font: inherit; font-weight: 650; cursor: pointer; border-radius: 999px; padding: 13px 24px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: transform .12s, box-shadow .2s, border-color .2s;}
+.legacy .btn:hover{transform: translateY(-1px);}
+.legacy .btn:active{transform: translateY(0);}
+.legacy .btn.go{background: linear-gradient(120deg, var(--spore), var(--hypha)); color: #04110d; border: none; box-shadow: var(--glow);}
+.legacy .btn.go:hover{box-shadow: 0 0 34px rgba(56, 255, 198, 0.5);}
+.legacy .btn.ghost{background: transparent;}
+.legacy .btn:disabled{opacity: .5; cursor: progress; transform: none;}
+.legacy .board{display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 10px 0 8px;}
+@media (max-width: 760px){.legacy .board{grid-template-columns: 1fr 1fr;}}
+.legacy .chip{background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; position: relative; overflow: hidden;}
+.legacy .chip .k{font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .08em;}
+.legacy .chip .t{font-weight: 650; margin: 4px 0 10px; font-size: 15px;}
+.legacy .chip .state{display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600;}
+.legacy .dot{width: 9px; height: 9px; border-radius: 50%; background: var(--faint); box-shadow: 0 0 0 0 transparent;}
+.legacy .state.run .dot{background: var(--hypha); animation: pulse 1s infinite;}
+.legacy .state.pass .dot{background: var(--ok); box-shadow: 0 0 10px var(--ok);}
+.legacy .state.fail .dot{background: var(--bad); box-shadow: 0 0 10px var(--bad);}
+.legacy .state.run{color: var(--hypha);}
+.legacy .state.pass{color: var(--ok);}
+.legacy .state.fail{color: var(--bad);}
+@keyframes pulse{0%,100%{opacity: 1;}50%{opacity: .35;}}
+.legacy .chip .bar{position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--spore), var(--hypha)); transition: width .6s ease;}
+.legacy section{padding: 56px 0 8px; scroll-margin-top: 64px;}
+.legacy section > h3{font-size: clamp(24px, 4vw, 34px); margin: 0 0 6px; font-weight: 750; letter-spacing: -0.01em;}
+.legacy section > .claim{color: var(--soft); max-width: 64ch; margin: 0 0 22px; font-size: 16px;}
+.legacy .panel{background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset;}
+.legacy .panel + .panel{margin-top: 16px;}
+.legacy .grid2{display: grid; grid-template-columns: 1fr 1fr; gap: 16px;}
+@media (max-width: 760px){.legacy .grid2{grid-template-columns: 1fr;}}
+.legacy .scope{color: var(--faint); font-size: 13px; border-left: 2px solid var(--line); padding-left: 12px; margin-top: 16px;}
+.legacy .scope b{color: var(--soft); font-weight: 600;}
+.legacy .pill{display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft);}
+.legacy .rhash{font-family: var(--mono); font-size: 12px; color: var(--faint); word-break: break-all;}
+.legacy .rhash b{color: var(--spore);}
+.legacy .verdict{font-weight: 700;}
+.legacy .verdict.pass{color: var(--ok);}
+.legacy .verdict.fail{color: var(--bad);}
+.legacy .out{color: var(--faint); font-style: italic;}
+.legacy .quote{border-left: 2px solid var(--line); padding: 8px 0 8px 14px; color: var(--soft); font-size: 14px; margin: 10px 0; white-space: pre-wrap; word-break: break-word;}
+.legacy .race{display: grid; gap: 10px; margin: 8px 0 6px;}
+.legacy .race .row{display: grid; grid-template-columns: 78px 1fr 92px; align-items: center; gap: 12px;}
+.legacy .race .name{font-family: var(--mono); font-size: 13px; color: var(--soft);}
+.legacy .race .track{height: 22px; background: rgba(255,255,255,0.04); border-radius: 6px; overflow: hidden; position: relative;}
+.legacy .race .fill{display: block; height: 100%; border-radius: 6px; width: 100%; transition: width 1.1s cubic-bezier(.22,1,.36,1);}
+.legacy .race .fill.light{background: linear-gradient(90deg, var(--spore), var(--hypha));}
+.legacy .race .fill.gzip{background: #44525c;}
+.legacy .race .fill.zstd{background: #5b6b76;}
+.legacy .race .fill.brotli{background: #6f818c;}
+.legacy .race .val{font-family: var(--mono); font-size: 13px; text-align: right; color: var(--ink);}
+.legacy .race .val b{color: var(--spore);}
+.legacy table{width: 100%; border-collapse: collapse; font-size: 13.5px;}
+.legacy .scroll{overflow-x: auto;}
+.legacy th,.legacy td{text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;}
+.legacy th{color: var(--faint); font-weight: 600; font-size: 12px; letter-spacing: .04em;}
+.legacy td.num,.legacy th.num{text-align: right; font-family: var(--mono);}
+.legacy td .best{color: var(--spore); font-weight: 700;}
+.legacy .drop{border: 1.5px dashed var(--line); border-radius: var(--r); padding: 22px; text-align: center; color: var(--soft); transition: border-color .2s, background .2s; cursor: pointer;}
+.legacy .drop.over{border-color: var(--spore); background: rgba(56,255,198,0.06); color: var(--ink);}
+.legacy .attacks{display: flex; flex-wrap: wrap; gap: 8px;}
+.legacy .attacks button{font: inherit; font-size: 13px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink); cursor: pointer; transition: border-color .2s, transform .1s;}
+.legacy .attacks button:hover{border-color: var(--hypha);}
+.legacy .attacks button:active{transform: scale(.97);}
+.legacy .counter{display: flex; gap: 26px; margin: 16px 0;}
+.legacy .counter .n{font-family: var(--mono); font-size: 30px; font-weight: 700;}
+.legacy .counter .n.bad0{color: var(--ok);}
+.legacy .counter .n.hot{color: var(--bad);}
+.legacy .counter .lab{font-size: 12px; color: var(--faint); letter-spacing: .06em;}
+.legacy .families{display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;}
+.legacy .fam{font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); opacity: .4; transition: opacity .3s, color .3s, border-color .3s;}
+.legacy .fam.lit{opacity: 1; color: var(--spore); border-color: var(--spore-dim); box-shadow: var(--glow-soft);}
+.legacy .feed{font-family: var(--mono); font-size: 12.5px; max-height: 220px; overflow-y: auto; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px;}
+.legacy .feed .ln{padding: 2px 0; color: var(--soft);}
+.legacy .feed .ln .stage{color: var(--amber);}
+.legacy .feed .ln.admit{color: var(--ok);}
+.legacy .feed .ln.breach{color: var(--bad); font-weight: 700;}
+.legacy .lamps{display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0;}
+.legacy .lamp{display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px;}
+.legacy .lamp .d{width: 10px; height: 10px; border-radius: 50%; background: var(--faint);}
+.legacy .lamp.ok .d{background: var(--ok); box-shadow: 0 0 9px var(--ok);}
+.legacy .lamp.ok{color: var(--ink);}
+.legacy .lamp.no .d{background: var(--bad); box-shadow: 0 0 9px var(--bad);}
+.legacy .lamp.no{color: var(--ink);}
+.legacy .nodes{display: flex; gap: 40px; justify-content: center; padding: 20px; flex-wrap: wrap;}
+.legacy .node{text-align: center;}
+.legacy .node .ring{width: 90px; height: 90px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; margin: 0 auto 8px; position: relative; transition: border-color .3s, box-shadow .3s;}
+.legacy .node.on .ring{border-color: var(--spore); box-shadow: var(--glow);}
+.legacy .node .ring span{font-family: var(--mono); font-size: 12px; color: var(--soft);}
+.legacy pre{background: var(--panel-solid); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; color: var(--ink);}
+.legacy .steps{counter-reset: s; list-style: none; padding: 0; margin: 0;}
+.legacy .steps li{position: relative; padding: 0 0 14px 40px; color: var(--soft);}
+.legacy .steps li::before{counter-increment: s; content: counter(s); position: absolute; left: 0; top: -2px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--spore-dim); color: var(--spore); display: grid; place-items: center; font-family: var(--mono); font-size: 13px;}
+.legacy .steps li b{color: var(--ink);}
+.legacy a.link{color: var(--hypha);}
+.legacy .cap{display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0;}
+.legacy .cap .c{font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line);}
+.legacy .cap .c.yes{color: var(--ok);}
+.legacy .cap .c.no{color: var(--faint);}
+.legacy .boot{position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 100; color: var(--soft);}
+.legacy .hiw{display: grid; gap: 16px;}
+.legacy .organ h4{font-size: 19px; margin: 0; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;}
+.legacy .organ h4 .tag{font-family: var(--mono); font-size: 11px; color: var(--spore); border: 1px solid var(--spore-dim); border-radius: 999px; padding: 2px 9px; letter-spacing: .04em;}
+.legacy .organ > p{color: var(--soft); margin: 10px 0; font-size: 15px; max-width: 72ch;}
+.legacy .organ > p.why{color: var(--faint); font-size: 14px;}
+.legacy .organ > p b{color: var(--ink); font-weight: 600;}
+.legacy .trace{font-family: var(--mono); font-size: 12.5px; color: var(--soft); background: rgba(56,255,198,0.05); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; margin: 12px 0 0;}
+.legacy .trace::before{content: "from a real run "; color: var(--faint);}
+.legacy .trace b{color: var(--spore);}
+.legacy .dg{width: 100%; height: auto; display: block; margin: 14px 0 4px;}
+.legacy .dg text{font-family: var(--mono); font-size: 12px; fill: var(--soft);}
+.legacy .dg text.t-sm{font-size: 10.5px; fill: var(--faint);}
+.legacy .dg text.t-on{fill: var(--spore);}
+.legacy .dg text.t-ink{fill: var(--ink);}
+.legacy .dg .box{fill: var(--panel-solid); stroke: var(--line); stroke-width: 1.2;}
+.legacy .dg .box.lit{stroke: var(--spore-dim);}
+.legacy .dg .box.core{fill: rgba(255,93,115,0.08); stroke: var(--bad);}
+.legacy .dg .box.grow{fill: rgba(56,255,198,0.08); stroke: var(--spore-dim);}
+.legacy .dg .seg{fill: var(--panel-solid); stroke: var(--line); stroke-width: 1.1;}
+.legacy .dg .seg.k{fill: rgba(45,224,255,0.10); stroke: rgba(45,224,255,0.4);}
+.legacy .dg .seg.s{fill: rgba(56,255,198,0.10); stroke: var(--spore-dim);}
+.legacy .dg .edge{stroke: var(--faint); stroke-width: 1.5; fill: none; marker-end: url(#aHd);}
+.legacy .dg .edge.good{stroke: var(--spore); marker-end: url(#aGd);}
+.legacy .dg .edge.bad{stroke: var(--bad); stroke-dasharray: 4 3; marker-end: url(#aBd);}
+.legacy .dgdefs{position: absolute; width: 0; height: 0;}
+#aHd path{fill: var(--faint);}
+#aGd path{fill: var(--spore);}
+#aBd path{fill: var(--bad);}
+.legacy .oneliner{position: relative; z-index: 2; text-align: center; padding: 30px 24px; margin: 6px auto 0; max-width: 860px; font-size: clamp(18px, 2.6vw, 24px); color: var(--soft); line-height: 1.4;}
+.legacy .oneliner b{color: var(--ink);}
+.legacy .oneliner .brk{color: var(--spore);}
+.legacy .sectlabel{color: var(--soft); font-size: 15.5px; margin: 0 0 20px; max-width: 66ch;}
+.legacy .sectlabel b{color: var(--ink); font-weight: 650;}
+.legacy h3 .tag,.legacy h4 .tag{font-family: var(--mono); font-size: 11px; border-radius: 999px; padding: 3px 10px; letter-spacing: .04em; vertical-align: middle; margin-left: 10px; white-space: nowrap;}
+.legacy .tag.proven{color: var(--spore); border: 1px solid var(--spore-dim);}
+.legacy .tag.build{color: var(--amber); border: 1px solid var(--amber);}
+.legacy .prove-line{font-size: 13.5px; color: var(--soft); margin: 14px 0 0;}
+.legacy .prove-line .p{color: var(--spore); font-weight: 600;}
+.legacy .prove-line .d{color: var(--amber); font-weight: 600;}
+.legacy .wave2 .panel{border-style: dashed;}
+.legacy .inbuild{font-family: var(--mono); font-size: 12px; color: var(--amber); margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px;}
+.legacy .btn.wait{opacity: .5; cursor: not-allowed; border-style: dashed;}
+.legacy .btn.wait:hover{transform: none;}
+.legacy .faq details{border: 1px solid var(--line); border-radius: 12px; padding: 2px 18px; margin-bottom: 10px; background: var(--panel); backdrop-filter: blur(10px);}
+.legacy .faq summary{cursor: pointer; padding: 14px 0; font-weight: 650; color: var(--ink); list-style: none;}
+.legacy .faq summary::-webkit-details-marker{display: none;}
+.legacy .faq summary::before{content: "+ "; color: var(--spore); font-family: var(--mono);}
+.legacy .faq details[open] summary::before{content: "− ";}
+.legacy .faq details p{color: var(--soft); margin: 0 0 14px; font-size: 14.5px;}
+.legacy .biz{text-align: center;}
+.legacy .biz .steps{max-width: 560px; margin: 0 auto 20px; text-align: left;}
+.legacy .t11bar{display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;}
+.legacy .runs{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;}
+@media (max-width: 900px){.legacy .runs{grid-template-columns: 1fr;}}
+.legacy .run{border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: rgba(255, 255, 255, 0.02); min-width: 0;}
+.legacy .run.due{border-color: var(--spore-dim); box-shadow: var(--glow);}
+.legacy .runtop{display: flex; justify-content: space-between; align-items: center; gap: 8px;}
+.legacy .charge{font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); white-space: nowrap;}
+.legacy .charge.due{color: var(--spore); border-color: var(--spore-dim);}
+.legacy .charge.waived{color: var(--amber); border-color: var(--amber);}
+.legacy .run .meta{font-size: 13px; color: var(--soft); margin: 6px 0;}
+.legacy .run .nums{font-family: var(--mono); font-size: 14px; margin: 10px 0 6px; color: var(--soft);}
+.legacy .run .nums b{color: var(--ink);}
+.legacy .run .stats{display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px;}
+.legacy .run .stat{display: grid; gap: 1px;}
+.legacy .run .stat small{font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint);}
+.legacy .run .stat b{font-family: var(--mono); font-size: 21px; color: var(--ink); line-height: 1.1;}
+.legacy .run .arrow{color: var(--faint); padding-bottom: 2px;}
+.legacy .run .imp{font-family: var(--mono); font-size: 13px; color: var(--soft); padding-bottom: 3px;}
+.legacy .run.due .imp{color: var(--spore); font-weight: 700;}
+.legacy .run.due .stat.grown b{color: var(--spore);}
+.legacy .run .why{font-size: 13.5px; color: var(--ink); margin: 8px 0 10px;}
+.legacy .run .rhash{margin: 4px 0 0;}
+.legacy .run .rhash a.link,.legacy .bizproof a.link{color: var(--hypha);}
+#t11race .row{grid-template-columns: 96px 1fr 70px;}
+.legacy .race .fill.base{background: #5b6b76;}
+.legacy .race .fill.grown{background: linear-gradient(90deg, var(--spore), var(--hypha));}
+.legacy td.mono{font-family: var(--mono); font-size: 12.5px; color: var(--soft);}
+.legacy details.reply{margin-top: 14px;}
+.legacy details.reply summary{cursor: pointer; color: var(--hypha); font-size: 14px;}
+.legacy details.reply pre{max-height: 280px; overflow: auto; margin: 10px 0 0; white-space: pre-wrap;}
+.legacy .warnline{font-size: 13px; color: var(--amber); margin: 14px 0 0; border-left: 2px solid var(--amber); padding-left: 12px;}
+.legacy .t11out{margin-top: 14px; display: grid; gap: 6px; font-size: 14px; color: var(--soft);}
+.legacy .t11out p{margin: 0;}
+.legacy .t11out b{color: var(--ink);}
+.legacy .t11out .bad{color: var(--bad);}
+.legacy .t11out .good{color: var(--ok);}
+.legacy .t11out .out{font-size: 13px;}
+.legacy .hiwsteps{margin-top: 18px;}
+.legacy .bizproof{font-size: 14px; color: var(--soft); max-width: 560px; margin: 0 auto 18px;}
+.legacy .costin{display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px; margin-bottom: 16px;}
+.legacy .costin label{display: grid; gap: 6px; font-size: 13px; color: var(--soft); align-content: start;}
+.legacy .costin input{font: inherit; font-family: var(--mono); font-size: 15px; color: var(--ink); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%;}
+.legacy .costin input:focus{outline: 2px solid var(--spore-dim); outline-offset: 1px;}
+.legacy .costin small{font-size: 11.5px; color: var(--faint);}
+.legacy .costhead{font-size: 17px; color: var(--ink); margin: 4px 0 14px;}
+.legacy .costhead .win{color: var(--spore);}
+.legacy td.wrap{white-space: normal; min-width: 240px; color: var(--soft);}
+.legacy tr.ownrow td{background: rgba(56, 255, 198, 0.06);}
+.legacy tr.ownrow td b,.legacy tr.ownrow td.num{color: var(--spore);}
+.legacy ul.srcs{margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--soft); display: grid; gap: 4px;}
+.legacy .roles{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px;}
+@media (max-width: 900px){.legacy .roles{grid-template-columns: 1fr 1fr;}}
+@media (max-width: 600px){.legacy .roles{grid-template-columns: 1fr;}}
+.legacy .roles .panel + .panel{margin-top: 0;}
+.legacy .role b{color: var(--spore); font-size: 15px;}
+.legacy .role p{margin: 8px 0 0; font-size: 14px; color: var(--soft);}
+.legacy ul.facts{margin: 10px 0 0; padding-left: 18px; display: grid; gap: 10px; font-size: 14px; color: var(--soft);}
+.legacy ul.facts b{color: var(--ink);}
+.legacy dl.risks{margin: 10px 0 0; display: grid; gap: 4px;}
+.legacy dl.risks dt{color: var(--ink); font-weight: 650; margin-top: 10px;}
+.legacy dl.risks dd{margin: 0; color: var(--soft); font-size: 14px;}
+.legacy .boardcase p{font-size: 16px; color: var(--ink); margin: 10px 0 0; max-width: 72ch;}
+.legacy .boardcase{border-color: var(--spore-dim);}
+#business .grid2 .panel + .panel{margin-top: 0;}
+@media (max-width: 600px){#c-table thead{display: none;}#c-table,#c-table tbody{display: block;}#c-table tr{display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; align-items: end; padding: 12px 8px; border-bottom: 1px solid var(--line);}#c-table td{display: block; border: none; padding: 0; white-space: normal;}#c-table td:nth-child(1){grid-column: 1; grid-row: 1;}#c-table td:nth-child(3){grid-column: 2; grid-row: 1;}#c-table td:nth-child(4){grid-column: 3; grid-row: 1;}#c-table td:nth-child(2){grid-column: 1 / -1; grid-row: 2; min-width: 0; font-size: 13px; text-align: left;}#c-table tr.ownrow{background: rgba(56, 255, 198, 0.06); border-radius: 10px;}#c-table tr.ownrow td{background: none;}#c-table td.num::before{content: attr(data-label); display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--faint);}}
+.legacy .dg.bp{max-width: 640px; margin: 6px auto 0;}
+.legacy .dg.bp text{font-size: 13px;}
+.legacy .dg.bp text.t-sm{font-size: 11px;}
+.legacy .organs .role .file{display: block; font-family: var(--mono); font-size: 12px; color: var(--hypha); margin: 4px 0 0; word-break: break-all; text-decoration: none;}
+.legacy .organs .role .file:hover{text-decoration: underline;}
+.legacy .organs .role p.gate{font-family: var(--mono); font-size: 12px; color: var(--faint); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px;}
+.legacy .organs .role p.gate b{color: var(--spore); font-weight: 650;}
+.legacy .organs .role p.gate.plain b{color: var(--soft);}
+#bp-vendor td.wrap{min-width: 220px;}
+@media (max-width: 600px){.legacy .bpwrap .dg.bp{min-width: 520px;}.legacy .bpwrap{padding-bottom: 6px;}}
+#bp-baseline{margin-top: 10px;}
+.legacy .paper h4{font-size: 17px; margin: 22px 0 8px; color: var(--ink); font-weight: 700;}
+.legacy .paper h4:first-child{margin-top: 0;}
+.legacy .paper > p{color: var(--soft); margin: 0 0 10px; font-size: 15px; max-width: 72ch;}
+.legacy .paper .steps li{font-size: 15px;}
+.legacy .faq code,.legacy .paper code{font-family: var(--mono); font-size: 0.92em; color: var(--spore);}
+@media (max-width: 600px){#bp-vendor thead{display: none;}#bp-vendor,#bp-vendor tbody,#bp-vendor tr,#bp-vendor td{display: block;}#bp-vendor tr{padding: 10px 0; border-bottom: 1px solid var(--line);}#bp-vendor td{border: none; padding: 2px 0; white-space: normal; text-align: left; min-width: 0; word-break: break-all;}#bp-vendor td.wrap{word-break: normal; font-size: 13px;}#bp-vendor td:nth-child(3),#bp-vendor td:nth-child(4){display: inline-block; margin-right: 12px; font-size: 12px;}}
+#t5pick{max-width: 100%; min-width: 0; text-overflow: ellipsis;}
+#myc,.veil{display:none}
+@media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 8px;padding:18px 0 4px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(174,190,203,.18);border-radius:999px;color:var(--soft);text-decoration:none;font:500 .88rem var(--mono,'JetBrains Mono',monospace)}
+.jump a:hover,.jump a:focus-visible,.jump a.on{color:var(--cyan);border-color:var(--cyan)}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.35em 0}
+.glass .legacy .wrap{padding:0;max-width:none}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px;overflow-x:auto}
+details.fold>.legacy>section>h3:first-child{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.legacy .was-brand h1{font-size:1.2rem;margin:12px 0 0}
+.legacy [class*="grid"]>*,.legacy .hiw>*{min-width:0}
+.acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
+.acts .act p{margin:0;color:var(--soft)}
+ul.walk li{margin:.4em 0}
+.legacy .stat{container-type:normal;min-width:0}
+.legacy .tag{white-space:normal;max-width:100%}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">Growing the organism… <noscript>Liveware needs JavaScript modules.</noscript></div>
@@ -19,33 +435,117 @@
   <marker id="aGd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker>
   <marker id="aBd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker>
 </defs></svg>
+<main id="top">
+<header class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's records: cyan when it holds, red when it is not built yet and is kept in view."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">Don't trust us. Break it.</p>
+    <h1>Software that is alive. <em>Prove it yourself.</em></h1>
+    <p class="lede reveal">Liveware is one small living system on one page. Every claim it makes is a button. Press it and the real code runs here, in your browser, and hands you a receipt you can check.</p>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Reading the receipts.</p>
+</header>
 
-<header class="top"><div class="wrap brandbar">
-  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="#38ffc6"/><g stroke="#2de0ff" stroke-width="1.5" fill="none"><path d="M16 11V3M16 21v8M11 16H3M21 16h8M12 12 6 6M20 12l6-6M12 20l-6 6M20 20l6 6"/></g></svg>
-  <h1>LIVEWARE</h1>
-  <button class="theme" id="theme" aria-label="Switch light or dark">◐</button>
-</div></header>
+<div class="wrap"><nav class="jump" aria-label="On this page" id="tabs"><a href="#hero">Top</a><a href="#start">Start here</a><a href="#t5">Compression</a><a href="#t1">The seed</a><a href="#t4">Attack it</a><a href="#t6">The mesh</a><a href="#t11">The guarantee</a><a href="#wave2">Wave 2</a><a href="#how-it-works">How it works</a><a href="#blueprint">Blueprint</a><a href="#how">The proof</a><a href="#paper">White paper</a><a href="#adoption">Adoption</a><a href="#business">For business</a><a href="#faq">FAQ</a></nav></div>
 
-<nav class="tabs"><div class="in wrap" id="tabs">
-  <a href="#hero">Top</a><a href="#start">Start here</a><a href="#t5">Compression</a><a href="#t1">The seed</a><a href="#t4">Attack it</a><a href="#t6">The mesh</a><a href="#t11">The guarantee</a><a href="#wave2">Wave 2</a><a href="#how-it-works">How it works</a><a href="#blueprint">Blueprint</a><a href="#how">The proof</a><a href="#paper">White paper</a><a href="#adoption">Adoption</a><a href="#business">For business</a><a href="#faq">FAQ</a>
-</div></nav>
+<section class="pad" id="receipts">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not claimed</p>
+    <h2 class="claim reveal">Read from its own receipts. <b>Each number has its source one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">5</span><span class="was" style="font-size:.42em"> of 5</span></div><div class="lab">sealed tests pass. Each was written down, with what would make it fail, before it was run. GitHub's machines run them on every change.</div><a class="src" href="receipts/wave1.json">receipt: the sealed receipts ↗</a></div><div class="stat reveal"><div class="n"><span class="now">209</span><span class="was" style="font-size:.42em"> of 211</span></div><div class="lab">planted breaks in its own code that its tests caught. The 2 left change nothing, and the record says why.</div><a class="src" href="receipts/gate.json">receipt: the test of the tests ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">5</span></div><div class="lab">parts are still being built, so they have no button and no receipt yet. Shown in red, never painted green.</div><a class="src" href="#wave2">receipt: the parts still in build ↗</a></div></div>
+    <p class="sub reveal">Still being built, named here so nothing unfinished is hidden:</p>
+    <div class="stack reveal" id="in-build"><div class="srow red"><div class="d">01</div><div class="nm"><b>It gets smarter — but only when it can prove it</b><span class="tag rd">in build · no button yet</span></div></div><div class="srow red"><div class="d">02</div><div class="nm"><b>Close the tab. Come back. It remembers</b><span class="tag rd">in build · no button yet</span></div></div><div class="srow red"><div class="d">03</div><div class="nm"><b>Code, software and AI, working as one</b><span class="tag rd">in build · no button yet</span></div></div><div class="srow red"><div class="d">04</div><div class="nm"><b>Aligned by structure — we switch the safety off so you can see it work</b><span class="tag rd">in build · no button yet</span></div></div><div class="srow red"><div class="d">05</div><div class="nm"><b>The same job, done faster on your own machine</b><span class="tag rd">in build · no button yet</span></div></div></div>
+  </div>
+</section>
 
-<main class="wrap">
+<section class="pad alt" id="start-now">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps. <b>No sign-up.</b></h2>
+    <ol class="steps-now reveal">
+      <li>Press <b>Run every test</b> in the box below. It runs here, on your computer.</li>
+      <li>Watch each card turn green or red. A failure is shown, never hidden.</li>
+      <li>Open any test further down and try to break it.</li>
+    </ol>
+    <p class="sub reveal">The full guide is in <a href="#start">Start here</a>, further down.</p>
+  </div>
+</section>
 
-<section id="hero" class="hero">
-  <p class="eyebrow">LIVEWARE</p>
-  <h2>Software that's <span class="live">alive</span>.<br>Prove it yourself.</h2>
-  <p class="lede">One page, one small living system, and a button for every claim. It grows from a signed seed, defends itself, packs data without losing a byte, links two tabs with no server, and re-runs our money-back guarantee — and each result is a receipt that GitHub's own computers reproduce. Nothing you run is sent anywhere.</p>
-  <p class="sub"><b>What it is, in plain words:</b> a public test bench for software that makes big claims. Instead of asking you to trust us, every claim on this page runs the real code in your browser and hands you a fingerprint of the result — a receipt — that you can check against an independent run on GitHub. Memory and self-improvement are still being built; they are marked <b>IN BUILD</b> below, with no green light, until they have buttons too.</p>
-  <div class="cta">
+<section class="pad proof" id="glass-wrap">
+  <div class="wrap">
+    <p class="kline reveal">Try it: it runs here, on your machine</p>
+    <div class="glass"><div class="legacy"><div class="cta">
     <button class="btn go" id="runall">Run every test</button>
     <a class="btn ghost" href="#start">Start here</a>
     <a class="btn ghost" href="#t4">Try to break it</a>
   </div>
   <p class="runline">Every claim on this page is a button. Every button gives you a receipt. GitHub's servers run the same tests and get the same answers.</p>
+<div class="wrap" style="padding:0">
+  <p class="sectlabel" style="margin-top:22px"><b>Your run, live.</b> Each card turns green when its test passes here, and red when it fails.</p>
+  <details class="fold"><summary>The original words for this box</summary><div class="legacy"><p class="sectlabel" style="margin-top:34px"><b>Your run, live.</b> Green means it passed on your machine, and each receipt should match the expected hash. If anything doesn't, it shows here — never hidden.</p></div></details>
+  <div class="board" id="board"></div>
+</div></div></div>
+  </div>
 </section>
 
-<section id="start">
+<section class="pad" id="built">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Small files, one job each. <b>Each one tested by breaking it.</b></h2>
+    <div class="stack reveal"><div class="srow" title="src/receipt.mjs"><div class="d">01</div><div class="nm"><b>The receipt</b><span>fingerprints what a test took in, gave out and decided</span><span class="tag cy">17 of 17 breaks caught</span></div></div><div class="srow" title="src/rng.mjs"><div class="d">02</div><div class="nm"><b>The dice</b><span>makes every random choice repeatable from a seed</span><span class="tag cy">3 of 3 breaks caught</span></div></div><div class="srow" title="src/compress.mjs"><div class="d">03</div><div class="nm"><b>The packer</b><span>shrinks data and gives back every byte</span><span class="tag cy">13 of 13 breaks caught</span></div></div><div class="srow" title="src/seed.mjs"><div class="d">04</div><div class="nm"><b>The seed</b><span>grows the system from one signed file, and refuses a changed one</span><span class="tag cy">64 of 66 breaks caught</span></div></div><div class="srow" title="src/door.mjs"><div class="d">05</div><div class="nm"><b>The door</b><span>turns away attacks and floods</span><span class="tag cy">32 of 32 breaks caught</span></div></div><div class="srow" title="src/mesh.mjs"><div class="d">06</div><div class="nm"><b>The mesh</b><span>links two tabs with no server, and refuses a fake peer</span><span class="tag cy">38 of 38 breaks caught</span></div></div><div class="srow" title="src/t11.mjs"><div class="d">07</div><div class="nm"><b>The guarantee</b><span>works out who pays from a re-run exam</span><span class="tag cy">21 of 21 breaks caught</span></div></div><div class="srow" title="src/mintcase.mjs"><div class="d">08</div><div class="nm"><b>The cost case</b><span>works out the cost of a process from your own numbers</span><span class="tag cy">21 of 21 breaks caught</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">Claims you can check. <b>Something for each role.</b></h2>
+    <div class="acts"><div class="act reveal"><b>Chief executive</b><p>A supplier’s claim becomes a button you press. You see the result yourself instead of trusting a slide.</p></div><div class="act reveal"><b>Finance</b><p>The guarantee says who pays when a test is re-run and fails. The cost case uses your own numbers. <a href="#business">Work it out</a>.</p></div><div class="act reveal"><b>Technology</b><p>Small files, each tested by breaking it. The same tests run on GitHub’s machines and in your browser.</p></div><div class="act reveal"><b>Security</b><p>Try to break it: change a byte of the seed, flood the door, send a fake peer. Each should be refused.</p></div><div class="act reveal"><b>The teams</b><p>Press one button and read the receipts. No install and no sign-up.</p></div></div>
+  </div>
+</section>
+
+<section class="pad" id="said">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
+      <p>It does not claim to be generally intelligent. Each test proves one narrow thing, and says what it will not claim.</p>
+      <p>5 parts are still being built. They have no button, so they have no receipt, and the page says so.</p>
+      <p>The guarantee's teacher model ran once, on a laptop. Its answers are recorded; that model is not re-run here.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>A test can only fail in the ways it was written to catch. A passing test is a measurement, not a promise.</p>
+      <p>The mesh test needs a second tab. Some browsers limit that, and the test will say it could not run.</p>
+      <p>A slow or old device runs the tests slowly. The answers stay the same.</p></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>Everything runs in your browser. A file you drop in is never uploaded. This page loads only its own files.</p>
+      <p>The code is open under the MIT licence.</p>
+      <p>It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
+      <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
+    <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
+      <p>This page was rebuilt to the house standard. Every part of the old page is below, one click away.</p>
+      <p>One thing was taken out: the switch between light and dark. This page is dark only. The page script changed by one character so it runs without it.</p>
+      <p>The moving background is hidden, so the crystal is the one moving picture. The tests, the receipts and the code were not changed.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
+      <p>This page was rebuilt to the house standard on 28 November 2026. Its buyer walk is still owed: a local model has not yet read it as a buyer would. It will run when the machine is free, and what it finds will be shown here.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="full">
+  <div class="wrap">
+    <p class="kline reveal">Every detail is still here</p>
+    <h2 class="claim reveal">Every test and every part in full. <b>One click opens each.</b></h2>
+<details class="fold" id="fold-hero"><summary>The original opening</summary><div class="legacy"><div class="was-brand"><div class="wrap brandbar">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="#38ffc6"/><g stroke="#2de0ff" stroke-width="1.5" fill="none"><path d="M16 11V3M16 21v8M11 16H3M21 16h8M12 12 6 6M20 12l6-6M12 20l-6 6M20 20l6 6"/></g></svg>
+  <h1>LIVEWARE</h1>
+</div></div>
+<section id="hero" class="was-hero">
+  <p class="eyebrow">LIVEWARE</p>
+  <h2>Software that's <span class="live">alive</span>.<br>Prove it yourself.</h2>
+  <p class="lede">One page, one small living system, and a button for every claim. It grows from a signed seed, defends itself, packs data without losing a byte, links two tabs with no server, and re-runs our money-back guarantee — and each result is a receipt that GitHub's own computers reproduce. Nothing you run is sent anywhere.</p>
+  <p class="sub"><b>What it is, in plain words:</b> a public test bench for software that makes big claims. Instead of asking you to trust us, every claim on this page runs the real code in your browser and hands you a fingerprint of the result — a receipt — that you can check against an independent run on GitHub. Memory and self-improvement are still being built; they are marked <b>IN BUILD</b> below, with no green light, until they have buttons too.</p>
+</section></div></details>
+<details class="fold" id="fold-start"><summary>Start here</summary><div class="legacy"><section id="start">
   <h3>Start here</h3>
   <p class="sectlabel">No install, nothing to sign up for. You need only this browser tab — and, for the mesh test, a second one.</p>
   <div class="panel">
@@ -61,15 +561,8 @@
     </ol>
   </div>
 </section>
-
-<p class="oneliner">The AI industry runs on <b>“trust us.”</b> Liveware runs on <span class="brk">“don't trust us. Break it.”</span></p>
-
-<div class="wrap" style="padding:0">
-  <p class="sectlabel" style="margin-top:34px"><b>Your run, live.</b> Green means it passed on your machine, and each receipt should match the expected hash. If anything doesn't, it shows here — never hidden.</p>
-  <div class="board" id="board"></div>
-</div>
-
-<section id="t5">
+<p class="oneliner">The AI industry runs on <b>“trust us.”</b> Liveware runs on <span class="brk">“don't trust us. Break it.”</span></p></div></details>
+<details class="fold" id="fold-t5"><summary>Watch it race the industry standard PROVEN · receipt</summary><div class="legacy"><section id="t5">
   <h3>Watch it race the industry standard <span class="tag proven">PROVEN · receipt</span></h3>
   <p class="claim">Pick a file, or drop in your own. Liveware's LIGHT compression goes head to head with gzip, zstd and brotli — live, on your machine. Then it unpacks back to the exact original, byte for byte, and proves it with matching fingerprints.</p>
   <div class="panel">
@@ -97,9 +590,8 @@
   </div>
   <div class="panel" id="t5receipt"></div>
   <p class="prove-line"><span class="p">Proves:</span> a compact, lossless codec that beats the standard tools on real data and restores byte-for-byte. <span class="d">Doesn't claim:</span> that LIGHT wins on every kind of data (shown per type), or that it is fast — it's a context-mixing coder, slower than gzip and zstd, and the time is shown.</p>
-</section>
-
-<section id="t1">
+</section></div></details>
+<details class="fold" id="fold-t1"><summary>A whole system grows from one small file PROVEN · receipt</summary><div class="legacy"><section id="t1">
   <h3>A whole system grows from one small file <span class="tag proven">PROVEN · receipt</span></h3>
   <p class="claim">Plant the seed. Liveware checks its signature, then grows the full working system right here in your browser. The system writes out a perfect signed copy of itself. Change one byte and it refuses to grow.</p>
   <div class="panel">
@@ -113,9 +605,8 @@
   </div>
   <div class="panel" id="t1receipt"></div>
   <p class="prove-line"><span class="p">Proves:</span> it reproduces, and only verified copies live. <span class="d">Doesn't claim:</span> it never spreads on its own — every copy is your choice, and whoever holds the signing key can sign a new seed.</p>
-</section>
-
-<section id="t4">
+</section></div></details>
+<details class="fold" id="fold-t4"><summary>Attack it. We'll show you every punch it stops PROVEN · receipt</summary><div class="legacy"><section id="t4">
   <h3>Attack it. We'll show you every punch it stops <span class="tag proven">PROVEN · receipt</span></h3>
   <p class="claim">Forged signatures. Replayed messages. Poisoned files. Oversized inputs. Ten thousand random attacks. A swarm that changes its shape every shot. Liveware checks everything before it reads anything, names the exact check that stopped each attack, and recognises repeat offenders on sight — and a genuine signed message still gets straight through, so you know it isn't just refusing everything.</p>
   <div class="panel">
@@ -134,9 +625,8 @@
   </div>
   <div class="panel" id="t4receipt"></div>
   <p class="prove-line"><span class="p">Proves:</span> defence that learns, by structure — it gets harder to fool the more you hit it. <span class="d">Doesn't claim:</span> protection if someone steals your keys or your device. That's a different layer.</p>
-</section>
-
-<section id="t6">
+</section></div></details>
+<details class="fold" id="fold-t6"><summary>Open a second tab. Watch them connect PROVEN · receipt</summary><div class="legacy"><section id="t6">
   <h3>Open a second tab. Watch them connect <span class="tag proven">PROVEN · receipt</span></h3>
   <p class="claim">Two living copies find each other directly, with no server in the middle. They share state, hand work across, and stay in sync even when you edit both at once. Inject a fake peer and watch it get shut out.</p>
   <div class="panel">
@@ -153,9 +643,8 @@
   </div>
   <div class="panel" id="t6receipt"></div>
   <p class="prove-line"><span class="p">Proves:</span> a living network with nobody in charge and nothing to switch off. <span class="d">Doesn't claim:</span> a second <em>device</em> without a relay (same-browser tabs here), or large-scale mesh performance. First contact is trust-on-first-use.</p>
-</section>
-
-<section id="t11">
+</section></div></details>
+<details class="fold" id="fold-t11"><summary>It only gets paid if it beats what you use now PROVEN · receipt</summary><div class="legacy"><section id="t11">
   <h3>It only gets paid if it beats what you use now <span class="tag proven">PROVEN · receipt</span></h3>
   <p class="claim">This is our money-back guarantee, run for real on public data. An AI on our own machine read labelled examples once and wrote rules. Plain code kept only the rules that held up on data the AI never saw, then sat a final exam nobody had touched. The guarantee's engine compared the result with the simplest answer you'd get without us, and signed the verdict: <b>charge due</b> if it won, <b>charge waived</b> if it didn't. Three runs are on the record — two lost, one won. Press the button and your browser redoes everything after the AI, and has to land on the same signed receipts.</p>
   <div class="panel">
@@ -220,9 +709,8 @@
     <p class="scope"><b>The audit trail is public.</b> Every run leaves one: the sealed plan, the AI's recorded reply, the result, and its receipt, each a public commit on GitHub that can't be altered afterwards without changing its fingerprint. And a third party re-checks it: <a class="link" href="https://github.com/sjgant80-hub/liveware/actions/workflows/gate.yml" target="_blank" rel="noopener">GitHub's own runner</a> re-derives this exact receipt on every change to this page, and fails the build if it doesn't match.</p>
   </div>
   <p class="prove-line"><span class="p">Proves:</span> the guarantee says “due” only when a delivery beats the signed baseline on data nobody used to build it — and says “waived” when it doesn't, twice, on the record. Every number re-derives in your browser, and changing the exam changes the receipt. <span class="d">Doesn't claim:</span> that the AI step re-runs here (it was recorded once), or that it will beat <em>your</em> baseline — two of these three didn't. The mushroom rules are classroom data, not advice.</p>
-</section>
-
-<section id="wave2">
+</section></div></details>
+<details class="fold" id="fold-wave2"><summary>Wave 2 — being built in the open</summary><div class="legacy"><section id="wave2">
   <h3>Wave 2 — being built in the open</h3>
   <p class="sectlabel">These are the next five organs. Their design is real and each is a sealed test elsewhere in the estate — but they do not have a live button on <b>this</b> page yet, so there is no receipt to show, and we will not paint a green we can't hand you. Each one lights up here, with its own re-runnable receipt, the moment its sealed test lands — exactly like the four above. This is the whole point: a claim with no button lives here until it has one.</p>
   <div class="wave2 hiw">
@@ -263,9 +751,8 @@
     </div>
 
   </div>
-</section>
-
-<section id="how-it-works">
+</section></div></details>
+<details class="fold" id="fold-how-it-works"><summary>How it works</summary><div class="legacy"><section id="how-it-works">
   <h3>How it works</h3>
   <p class="sectlabel">Five moves, one loop. A signed <b>seed</b> grows the system; a <b>door</b> on the raw bytes defends a deliberately naive core; <b>LIGHT</b> keeps everything small and lossless; a <b>mesh</b> lets two copies find each other with no server; and every step writes a <b>receipt</b> anyone can re-run. The organism grows, defends, compresses, meshes and proves — then reproduces a verified copy of itself. Each panel below ends with a line from GitHub's published run of that step.</p>
   <div class="panel">
@@ -293,9 +780,8 @@
     <div class="panel"><b>LIGHT compression</b><p class="out">A context-mixing arithmetic coder — seven models blended by weights that learn as they go, integer-only so encoder and decoder agree bit for bit on every engine, and lossless back to the original.</p><p class="trace" id="tr-t5">—</p></div>
     <div class="panel"><b>The mesh</b><p class="out">Each tab has its own key; they meet over the browser's channel (trust-on-first-use pins the key), then every message is a signed LIGHT packet checked against that key and a replay counter, with one shared document merged by a conflict-free law.</p><p class="trace" id="tr-t6">—</p></div>
   </div>
-</section>
-
-<section id="blueprint">
+</section></div></details>
+<details class="fold" id="fold-blueprint"><summary>The blueprint — how it's built, piece by piece</summary><div class="legacy"><section id="blueprint">
   <h3>The blueprint — how it's built, piece by piece</h3>
   <p class="sectlabel">Every box below is a file in the <a class="link" href="https://github.com/sjgant80-hub/liveware" target="_blank" rel="noopener">public repository</a>. The page and GitHub's harness import the very same test bodies; the test bodies are built from small kernels; the kernels stand on code copied byte for byte from two other repositories and pinned by SHA-256. Each piece's test and mutation-gate figures below are read live from the gate receipt GitHub's run re-derives on every change — none is typed in.</p>
   <div class="panel">
@@ -338,9 +824,8 @@
     <div class="scroll"><table id="bp-vendor"><thead><tr><th>File</th><th>What it is</th><th>From</th><th class="num">SHA-256</th></tr></thead><tbody></tbody></table></div>
   </div>
   <details class="reply"><summary>The mutants the gate lets through, and the written reason for each</summary><div id="bp-baseline" class="t11out"></div></details>
-</section>
-
-<section id="how">
+</section></div></details>
+<details class="fold" id="fold-how"><summary>How the proof works</summary><div class="legacy"><section id="how">
   <h3>How the proof works</h3>
   <div class="grid2">
     <div class="panel"><b>Sealed claims</b><p class="out">The pass criteria were written and committed before any code that measures them. The measurement refuses to run if the sealed file changed, and the commit is on this page. Each new test is sealed on its own file, the same way.</p><p class="rhash" id="sealat"></p><p class="rhash" id="sealat11"></p></div>
@@ -357,18 +842,16 @@ node --test test/*.test.mjs        # the kernels
 node tools/measure.mjs --check     # re-derive the receipts, byte for byte
 node tools/measure-t11.mjs --check # the guarantee: three runs re-derived, every receipt attacked</pre>
   </div>
-</section>
-
-<section id="browser">
+</section></div></details>
+<details class="fold" id="fold-browser"><summary>What your browser can run</summary><div class="legacy"><section id="browser">
   <h3>What your browser can run</h3>
   <p class="sectlabel">We check what your machine supports. Anything it can't run is skipped and marked — never faked.</p>
   <div class="panel">
     <p class="runline" id="capline" style="margin-top:0">detecting what your browser can run…</p>
     <div class="cap" id="caps"></div>
   </div>
-</section>
-
-<section id="paper">
+</section></div></details>
+<details class="fold" id="fold-paper"><summary>The white paper — the method on one page</summary><div class="legacy"><section id="paper">
   <h3>The white paper — the method on one page</h3>
   <div class="panel paper">
     <h4>1 · The problem</h4>
@@ -396,9 +879,8 @@ node tools/measure-t11.mjs --check # the guarantee: three runs re-derived, every
     <p>When the test is sealed before the work and the result is a receipt anyone can re-run, the buyer stops having to judge the supplier and only has to judge the test. That moves the risk to where it belongs: on the work, not on the trust.</p>
     <p class="scope">The long version, every piece in plain English: <a class="link" href="https://github.com/sjgant80-hub/liveware/blob/main/EXPLAINER.md" target="_blank" rel="noopener">EXPLAINER.md</a>. The code, the sealed claims and the receipts: <a class="link" href="https://github.com/sjgant80-hub/liveware" target="_blank" rel="noopener">github.com/sjgant80-hub/liveware</a> (MIT).</p>
   </div>
-</section>
-
-<section id="adoption">
+</section></div></details>
+<details class="fold" id="fold-adoption"><summary>Adoption — what it does for your team, and how you roll it out</summary><div class="legacy"><section id="adoption">
   <h3>Adoption — what it does for your team, and how you roll it out</h3>
   <p class="sectlabel">Liveware is the proof that the method works. What a business takes from it is the method itself: on one of its own processes, in its own engineering, or in how it buys software.</p>
   <div class="roles">
@@ -414,9 +896,8 @@ node tools/measure-t11.mjs --check # the guarantee: three runs re-derived, every
       <li><b>One process at a time.</b> Each new process gets its own signed baseline and its own receipt — the same way this page adds each Wave 2 organ only when its own sealed test passes.</li>
     </ul>
   </div>
-</section>
-
-<section id="business">
+</section></div></details>
+<details class="fold" id="fold-business"><summary>Put the guarantee to work on one of your processes</summary><div class="legacy"><section id="business">
   <h3>Put the guarantee to work on one of your processes</h3>
   <p class="claim"><b>mint-a-department</b> turns one painful, repetitive process into a small system you own — on your hardware, with no per-seat or per-call rent — and you pay only if a signed receipt shows it beats what you use now, on the measure you agreed before any work began. The engine is the one you just watched run in <a class="link" href="#t11">the guarantee</a>. Liveware grows into a company one process at a time; this is the first one.</p>
   <div class="panel biz">
@@ -514,9 +995,8 @@ node tools/measure-t11.mjs --check # the guarantee: three runs re-derived, every
       <a class="btn ghost" href="https://github.com/sjgant80-hub/ai-first-company/blob/main/mint/intake-form.md" target="_blank" rel="noopener">Open the intake form</a>
     </div>
   </div>
-</section>
-
-<section id="faq">
+</section></div></details>
+<details class="fold" id="fold-faq"><summary>FAQ</summary><div class="legacy"><section id="faq">
   <h3>FAQ</h3>
   <div class="faq">
     <details><summary>Is this real or a demo?</summary><p>Every claim on this page runs live in your browser and gives you a receipt you can check. The same tests run publicly on GitHub and get the same answers.</p></details>
@@ -531,16 +1011,21 @@ node tools/measure-t11.mjs --check # the guarantee: three runs re-derived, every
     <details><summary>What is a receipt, exactly?</summary><p>A record of what a test fed in, what came out and its verdict, written as canonical JSON (keys sorted, so the same record is always the same bytes). The receipt id is that record's SHA-256 fingerprint. Change one byte of the inputs, the outputs or the verdict and the id changes completely — which is why matching ids mean matching runs.</p></details>
     <details><summary>Who checks the checker?</summary><p>The witness mutation gate. It plants deliberate bugs in each kernel, one at a time — turns a <code>&gt;</code> into <code>&gt;=</code>, an <code>&amp;&amp;</code> into <code>||</code>, a <code>return true</code> into <code>return false</code> — and fails the build unless a test catches every one. The blueprint shows each kernel's figures, read from a gate receipt that GitHub's run re-derives on every change.</p></details>
   </div>
+</section></div></details>
+<details class="fold" id="fold-footer"><summary>The original footer</summary><div class="legacy"><p><b>LIVEWARE</b> — software that grows, defends itself, and proves everything it does.</p>
+  <p>Powered by the Konomi architecture, created by Thomas Frumkin; the LIGHT language: Thomas Frumkin. The Guided Entropy Principle and Behavioral Entropy Signatures, where used: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “The Laws of Entropy-Time: Rewriting Thermodynamics with the Guided Entropy Principle,” February 2026, and “GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps,” 2025 (CC BY 4.0). Built by Simon Gant, AI Native Solutions. Code MIT. The guarantee's datasets: Car Evaluation and Mushroom, from the UCI Machine Learning Repository.</p>
+  <p id="offline" class="out"></p></div></details>
+  </div>
 </section>
 
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Liveware</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Every claim is a button.<br><span>›</span> Every button gives a receipt.</div>
+  </div>
+</footer>
 </main>
-
-<footer><div class="wrap">
-  <p><b>LIVEWARE</b> — software that grows, defends itself, and proves everything it does.</p>
-  <p>Powered by the Konomi architecture, created by Thomas Frumkin; the LIGHT language: Thomas Frumkin. The Guided Entropy Principle and Behavioral Entropy Signatures, where used: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “The Laws of Entropy-Time: Rewriting Thermodynamics with the Guided Entropy Principle,” February 2026, and “GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps,” 2025 (CC BY 4.0). Built by Simon Gant, AI Native Solutions. Code MIT. The guarantee's datasets: Car Evaluation and Mushroom, from the UCI Machine Learning Repository.</p>
-  <p id="offline" class="out"></p>
-</div></footer>
-
 <script type="module" src="page/app.mjs"></script>
+<script type="module" src="page/house.mjs"></script>
 </body>
 </html>

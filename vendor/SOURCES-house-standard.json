@@ -1,0 +1,81 @@
+{
+ "kind": "liveware.vendor",
+ "v": 1,
+ "note": "Copied byte for byte from sjgant80-hub/house-standard at the commit named (git show, not a working copy): the house kit this page is built on. Never edit a vendored file; re-vendor.",
+ "repo": "sjgant80-hub/house-standard",
+ "commit": "a249bef7a6fa61c91a934435e9747ccf385a7a65",
+ "files": [
+  {
+   "path": "vendor/house/crystal.js",
+   "src": "kit/crystal.js",
+   "what": "the WebGL crystal hero",
+   "sha256": "c165c90a3b964c7025f8ac40bf928dac06e3b3932ed4f39fcbbbbbd0c2eb6d90"
+  },
+  {
+   "path": "vendor/house/house.css",
+   "src": "kit/house.css",
+   "what": "the house tokens and kit styles",
+   "sha256": "fa23959670f67f746ae772f763dfd477e556c67fb18c70804378aed1786669e1"
+  },
+  {
+   "path": "vendor/house/house.js",
+   "src": "kit/house.js",
+   "what": "reveal, light and scroll for the kit",
+   "sha256": "8afae023907be78426828a08a802e94d06eb3c3c0840d2f92cefc463f9a5e4d1"
+  },
+  {
+   "path": "vendor/house/standard.mjs",
+   "src": "src/standard.mjs",
+   "what": "the seven-rule ship gate",
+   "sha256": "5452b429ff224d76ef7be9b0e82b04094f62b6aa32a390a94b8aee64631b5335"
+  },
+  {
+   "path": "vendor/house/plain.mjs",
+   "src": "src/plain.mjs",
+   "what": "the reading check",
+   "sha256": "b770c689e5f3031737f51ef481793b178542bd73f40e5ada9a2d4de153d3d02e"
+  },
+  {
+   "path": "vendor/fonts/fraunces/LICENSE",
+   "src": "vendor/fonts/fraunces/LICENSE",
+   "what": "a house font face or its licence",
+   "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e"
+  },
+  {
+   "path": "vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2",
+   "src": "vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2",
+   "what": "a house font face or its licence",
+   "sha256": "04a14ea380db53a35a3ec651934b21061234685bb604d30aac82663b5d9e539b"
+  },
+  {
+   "path": "vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2",
+   "src": "vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2",
+   "what": "a house font face or its licence",
+   "sha256": "7e744849028e2219e2aa1bc467dc4032980dc4487c9c3da3010081cd72d3b103"
+  },
+  {
+   "path": "vendor/fonts/hanken-grotesk/LICENSE",
+   "src": "vendor/fonts/hanken-grotesk/LICENSE",
+   "what": "a house font face or its licence",
+   "sha256": "f45f60ca871850c58d8dc9c973bd6fcad40c137e9d037172b961e8ca68c87ef7"
+  },
+  {
+   "path": "vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
+   "src": "vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
+   "what": "a house font face or its licence",
+   "sha256": "e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5"
+  },
+  {
+   "path": "vendor/fonts/jetbrains-mono/LICENSE",
+   "src": "vendor/fonts/jetbrains-mono/LICENSE",
+   "what": "a house font face or its licence",
+   "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+  },
+  {
+   "path": "vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+   "src": "vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+   "what": "a house font face or its licence",
+   "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+  }
+ ]
+}
