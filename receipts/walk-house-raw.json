@@ -1,0 +1,298 @@
+{
+ "file": "index.html (the page as a visitor sees it)",
+ "model": "qwen2.5:7b",
+ "parts": 11,
+ "chars": 57583,
+ "started": "2026-11-28T17:22:18.889Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "part": 1,
+   "seconds": 144,
+   "reply": "- \"Don't trust us. Break it.\" This statement is a bit vague without clear instructions on how to break the system or what exactly to look for.\n- \"GitHub's machines run them on every change.\" It would be more convincing if there were a specific link or more details on how to verify this.\n- \"The moving background is hidden, so the crystal is the one moving picture.\" This could be clearer about why the moving background was removed and what benefit it brings.\n- \"The page was rebuilt to the house standard.\" It would be helpful to know what \"house standard\" means and what specific changes were made."
+  },
+  {
+   "who": "CFO",
+   "part": 2,
+   "seconds": 160,
+   "reply": "- \"Its buyer walk is still owed: a local model has not yet read it as a buyer would.\" This sentence is unclear about when the buyer walk will be available.\n\n- \"Memory and self-improvement are still being built; they are marked IN BUILD below, with no green light, until they have buttons too.\" It is not clear what \"green light\" refers to or what the \"buttons\" are for.\n\n- \"Watch it race the industry standard PROVEN · receipt\" The phrase \"industry standard PROVEN · receipt\" is unclear and lacks context.\n\n- \"Honest range: LIGHT runs from 1.31× on the already-compressed image (gzip 1.26×) to 11.13× on the structured catalogue (gzip 7.97×).\" The comparison to gzip is not fully clear, and it is not immediately obvious why these specific values are chosen."
+  },
+  {
+   "who": "CFO",
+   "part": 3,
+   "seconds": 135,
+   "reply": "- \"Smaller wins on prose.\" This statement is vague and does not provide specific details on how the system performs on prose data.\n- \"Your own file — compressed locally, never uploaded, added to the table.\" It is not clear how the system handles files that are compressed locally and not uploaded.\n- \"Change one byte and it refuses to grow.\" The exact mechanism or process by which the system detects and refuses a tampered file is not explained.\n- \"It only gets paid if it beats what you use now.\" This statement is unclear; it is not specified what \"what you use now\" refers to in the context of the money-back guarantee."
+  },
+  {
+   "who": "CFO",
+   "part": 4,
+   "seconds": 172,
+   "reply": "- \"Sealed means the plan and the pass mark were published on GitHub before the run; result is the outcome, published after.\" This sentence is a bit unclear. It would be helpful to know exactly what \"sealed\" means in this context and how it affects the process.\n\n- \"Change the exam and watch.\" This is a vague instruction. It would be more helpful if it provided specific details on how to change the exam and what the expected outcomes might be.\n\n- \"The AI teaches — once. A seven-billion-parameter model on our own machine (qwen2.5:7b, no cloud) reads 40 labelled examples and writes rules like “gill colour is buff → poisonous” (one it really wrote, and one the gate kept).\" The number of parameters (seven billion) seems unusually high for this task. It would be good to have more context on why such a large model is necessary.\n\n- \"The guarantee signs. The baseline agreement was fixed before the work. It says “due” only if the rules beat the baseline by at least 8 percentage points, on the whole exam, by a clear statistical margin (a two-proportion z-test at z ≥ 1.96 — about 95% confidence that the gain is not luck); otherwise “waived”.\" The specific details of the statistical test (z ≥ 1.96) are not fully explained. It would be helpful to have a brief explanation of what this means in simpler terms."
+  },
+  {
+   "who": "CFO",
+   "part": 5,
+   "seconds": 128,
+   "reply": "- \"IN BUILD\" appears multiple times, but it's not clear what this means in terms of the product's development stage and when users can expect full functionality.\n- \"Will prove: self-improvement that can fail, with the failures on show.\" It's not clear how the system will handle and display failures in a way that is both transparent and useful to the user.\n- \"No button yet → no receipt. Lands here as a live, held-out-data test when its gate passes.\" This is unclear about the criteria for the \"gate\" and what constitutes a \"live, held-out-data test.\"\n- \"Code, software and AI, working as one IN BUILD\" - It's not clear how the integration of code, software, and AI will be demonstrated or what specific features or functionalities this integration will enable."
+  },
+  {
+   "who": "CFO",
+   "part": 6,
+   "seconds": 133,
+   "reply": "- The exact purpose and functionality of the \"blueprint\" are not clearly explained. What does this \"blueprint\" represent in the context of the product?\n- How are the \"planted bugs\" created and what is their significance in the testing process?\n- The phrase \"mutation-gated\" is used, but its meaning and implications are not fully explained.\n- The role and importance of the \"seeds\" in the testing process are not elaborated on."
+  },
+  {
+   "who": "CFO",
+   "part": 7,
+   "seconds": 145,
+   "reply": "- The exact purpose and significance of the \"mutations\" and \"mutant\" terms are not clear. What specific bugs are being planted, and how do they relate to the testing process?\n- The phrase \"Sealed claims The pass criteria were written and committed before any code that measures them\" is unclear. Could you provide more detail on what \"sealed claims\" means and how they are enforced?\n- The statement \"Mutation testing The witness plants a bug in every kernel and fails the build unless a test catches it — proof the tests are real, not decoration\" is vague. Could you explain what a \"kernel\" is in this context and how the mutation testing works in more detail?\n- The line \"✓ WebCrypto ✓ WASM ✓ BroadcastChannel ✓ CompressionStream ✓ WebGPU ✓ Service Worker\" is a checklist but lacks context. Could you explain what these capabilities mean for the tests and the software being run?"
+  },
+  {
+   "who": "CFO",
+   "part": 8,
+   "seconds": 146,
+   "reply": "- \"Wave 2 — memory, self-improvement, the thinking organism, structural alignment, cache reuse — is not proven on this page.\" This statement is unclear about what exactly is missing or unproven. Could specify what aspects of Wave 2 are not yet proven.\n\n- \"The guarantee's data is public classroom data. Beating a baseline there says nothing about your process until your own baseline is signed and your own exam is sat.\" This is unconvincing as it implies that public data might not be relevant to a buyer's specific use case.\n\n- \"The door does not protect stolen keys or a stolen device — that is a different layer.\" This is missing context on what \"that different layer\" entails, making it hard to understand the full security picture.\n\n- \"LIGHT is smaller, not faster: it is slower than gzip and zstd, and the time is shown.\" This is unconvincing as it suggests a trade-off between size and speed, but the actual time figures are not provided for comparison."
+  },
+  {
+   "who": "CFO",
+   "part": 9,
+   "seconds": 132,
+   "reply": "- \"Your process gets the same treatment: your data, your current tool as the baseline, the agreement signed before any work.\" This sentence is unclear about what specific steps are involved in the \"treatment\" of the process.\n\n- \"Change any input.\" This is too vague; it's not clear what inputs can be changed and how they affect the calculations.\n\n- \"The fee is written into that agreement before anything is built, beside the number it has to beat — and your data stays on your own machines.\" It's unclear what the exact fee is and how it is determined.\n\n- \"Every price from its published source, listed below.\" This is unconvincing because it doesn't provide the actual prices or sources, making it hard to verify the calculations."
+  },
+  {
+   "who": "CFO",
+   "part": 10,
+   "seconds": 132,
+   "reply": "- \"Every piece copied in from elsewhere is held to its SHA-256, and the build fails if one byte differs — the blueprint lists each pin.\" This statement is unclear without knowing what \"blueprint\" refers to and how it is structured.\n\n- \"The verdict. The system sits the agreed test on data it never saw, and the signed agreement decides: a re-runnable receipt, due or waived.\" It's not clear what \"sits the agreed test\" means in this context.\n\n- \"The charge is waived if it doesn't beat what we use now.\" This is unconvincing because it doesn't specify the criteria for \"beating\" the current system, which could be subjective.\n\n- \"The fee — and any support you choose to add — is set out in the agreement before any work, beside the number it has to beat.\" It's unclear how the fee is calculated and what \"any support you choose to add\" entails."
+  },
+  {
+   "who": "CFO",
+   "part": 11,
+   "seconds": 105,
+   "reply": "- \"LIVEWARE — software that grows, defends itself, and proves everything it does.\" This statement is vague and lacks specific details on how the software achieves these claims.\n\n- \"The original footer\" seems to be a placeholder or a transition to the footer content, which is not provided in this excerpt.\n\n- \"The Guided Entropy Principle and Behavioral Entropy Signatures, where used: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — \"The Laws of Entropy-Time: Rewriting Thermodynamics with the Guided Entropy Principle,\" February 2026, and \"GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps,\" 2025 (CC BY 4.0).\" The dates and references are unclear and could be more precise or relevant.\n\n- \"Built by Simon Gant, AI Native Solutions\" does not provide any specific details about the role of Simon Gant or AI Native Solutions in the development process."
+  },
+  {
+   "who": "CTO",
+   "part": 1,
+   "seconds": 147,
+   "reply": "- \"Don't trust us. Break it.\" This statement is a call to action, but it's not immediately clear what specific actions the reader should take to \"break\" the system. More details on the types of tests or methods to attempt would be helpful.\n- \"Each number has its source one click away.\" This is a claim, but it's not immediately clear what numbers are being referred to or how to access their sources. A more specific example or a direct link would be beneficial.\n- \"The moving background is hidden, so the crystal is the one moving picture.\" This statement is somewhat confusing. It's not clear what \"the crystal\" refers to, and the purpose of hiding the moving background is not immediately apparent.\n- \"It is built and kept by Kar, an AI. It has one human owner, Simon Gant.\" While this is interesting information, it doesn't provide any context on how the AI and human collaboration ensures the system's reliability or security. More details on their roles and how they work together would be helpful."
+  },
+  {
+   "who": "CTO",
+   "part": 2,
+   "seconds": 156,
+   "reply": "- \"Its buyer walk is still owed: a local model has not yet read it as a buyer would.\" This sentence is unclear and seems to be missing context. It's not immediately clear what \"buyer walk\" refers to or what the intended meaning is.\n\n- \"Memory and self-improvement are still being built; they are marked IN BUILD below, with no green light, until they have buttons too.\" This statement is vague and lacks specific details on what \"memory and self-improvement\" entails and how it will be implemented.\n\n- \"Watch it race the industry standard PROVEN · receipt\" This sentence is incomplete and unclear. It's not clear what \"PROVEN · receipt\" refers to or what the intended comparison is.\n\n- \"Honest range: LIGHT runs from 1.31× on the already-compressed image (gzip 1.26×) to 11.13× on the structured catalogue (gzip 7.97×).\" The comparison to gzip is not fully clear. It's not immediately obvious why the comparison is made or what the exact performance metrics are."
+  },
+  {
+   "who": "CTO",
+   "part": 3,
+   "seconds": 148,
+   "reply": "- \"Smaller wins on prose.\" This statement is vague and lacks specific examples or metrics to demonstrate the effectiveness of the compression on prose data.\n- \"Proves: a compact, lossless codec that beats the standard tools on real data and restores byte-for-byte.\" While this claim is made, there is no detailed explanation of how the codec achieves this or what \"real data\" specifically refers to.\n- \"Plant the seed. Make it copy itself. Tamper one byte. germinates reproduces byte-identical every tamper refused altered block refused.\" The phrase \"germinates reproduces\" is unclear and could be confusing. It would be more straightforward to say \"It reproduces byte-identically, and any tampered block is refused.\"\n- \"Open a second tab. Watch them connect. Two living copies find each other directly, with no server in the middle.\" This statement is somewhat abstract and lacks specific details on how the connection is established or what \"living copies\" exactly means in this context."
+  },
+  {
+   "who": "CTO",
+   "part": 4,
+   "seconds": 150,
+   "reply": "- \"Sealed means the plan and the pass mark were published on GitHub before the run; result is the outcome, published after.\" This sentence is a bit unclear. It would be helpful to know exactly what \"sealed\" means in this context and how it affects the process.\n\n- \"Change the exam and watch.\" This is a vague instruction. It would be more convincing if it provided specific steps or examples of how to change the exam and observe the results.\n\n- \"The AI teaches — once. A seven-billion-parameter model on our own machine (qwen2.5:7b, no cloud) reads 40 labelled examples and writes rules like “gill colour is buff → poisonous” (one it really wrote, and one the gate kept).\" The number of parameters (seven billion) seems unusually high for this task. It would be more convincing if it provided a rationale for why such a large model is necessary.\n\n- \"The receipt is a SHA-256 fingerprint of that sealed test and both scores — change either and it changes.\" This statement is a bit unclear. It would be helpful to know exactly what components make up the receipt and how they are combined to form the fingerprint."
+  },
+  {
+   "who": "CTO",
+   "part": 5,
+   "seconds": 124,
+   "reply": "- \"IN BUILD\" appears multiple times, but it's not clear what this means in terms of the product's current state and when it might be fully functional.\n- \"Will prove: self-improvement that can fail, with the failures on show.\" This is vague and doesn't provide specific metrics or examples of what \"self-improvement\" entails.\n- \"No button yet → no receipt. Lands here as a live, held-out-data test when its gate passes.\" This statement is unclear without more context on what \"gate\" refers to and how it is defined.\n- \"The same job, done faster on your own machine IN BUILD\" lacks specific details on the types of jobs and the exact performance metrics that will be measured."
+  },
+  {
+   "who": "CTO",
+   "part": 6,
+   "seconds": 128,
+   "reply": "- The exact meaning of \"mutation-gated\" and how it affects the testing process is not clear.\n- How the \"vendored pieces\" are verified and their integrity is ensured is not explicitly stated.\n- The process for handling and validating bad input in `src/mintcase.mjs` is not detailed.\n- The significance of the \"sealed claim\" and its impact on the build process is not fully explained."
+  },
+  {
+   "who": "CTO",
+   "part": 7,
+   "seconds": 134,
+   "reply": "- \"Sealed at commit f33dcd154e\" appears to be repeated without context. It's unclear what specific sealed claim or test is being referred to.\n- \"✓ WebCrypto ✓ WASM ✓ BroadcastChannel ✓ CompressionStream ✓ WebGPU ✓ Service Worker\" seems to be a list of capabilities, but it's not clear how these capabilities are relevant to the security or reproducibility of the tests.\n- \"The white paper — the method on one page\" is a vague statement. It's not clear what specific content or details are included in the white paper.\n- \"A claim that only its maker can reproduce is marketing, however true it happens to be.\" This statement is a general claim without specific examples or evidence to support why this is the case."
+  },
+  {
+   "who": "CTO",
+   "part": 8,
+   "seconds": 150,
+   "reply": "- \"Wave 2 — memory, self-improvement, the thinking organism, structural alignment, cache reuse — is not proven on this page.\" This statement is unclear about the current status of Wave 2. Are these features planned, in development, or abandoned? More clarity is needed.\n\n- \"The guarantee's data is public classroom data. Beating a baseline there says nothing about your process until your own baseline is signed and your own exam is sat.\" This is unconvincing because it implies that the public data might not be representative of real-world scenarios, and the buyer would need to invest significant effort to establish their own baseline.\n\n- \"The door does not protect stolen keys or a stolen device — that is a different layer.\" This is missing context. It's not clear what \"the door\" refers to, and what layer is meant by \"a different layer\" that protects against stolen keys or devices.\n\n- \"The mesh joins tabs in one browser. A second device needs a relay and is not claimed.\" This is unclear. It's not clear what \"joins tabs\" means in this context, and why a second device needs a relay and is not claimed. More explanation is needed to understand the functionality and limitations."
+  },
+  {
+   "who": "CTO",
+   "part": 9,
+   "seconds": 134,
+   "reply": "- \"Your numbers, our method. Staff time at the UK median wage with no on-costs added — a floor, not a top end.\" This statement is unclear. It's not clear what \"on-costs\" refers to or how they are calculated.\n\n- \"Change any input.\" This is vague. It's not clear what specific inputs can be changed or how to do so.\n\n- \"Intel Core i7-1255U Processor Base Power — the extra draw of in-browser AI on a laptop already in use — www.intel.com\" This line is unclear. It doesn't specify the exact power consumption or how it was calculated.\n\n- \"CEO Find out whether AI pays in your business on one process you choose, with one number and one signed answer.\" This is unclear. It's not clear what the \"one number and one signed answer\" entails or how to obtain it."
+  },
+  {
+   "who": "CTO",
+   "part": 10,
+   "seconds": 117,
+   "reply": "- \"The finished rules run on any computer\" — What is the minimum hardware requirement? Is there a specific operating system requirement?\n\n- \"The fee — and any support you choose to add — is set out in the agreement before any work\" — How is the fee calculated? Is it a flat rate or based on usage?\n\n- \"The charge is waived if it doesn't beat what we use now\" — What exactly does \"what we use now\" refer to? Is it the current manual process or a specific software tool?\n\n- \"The system runs on your hardware, inside your own security controls\" — Can you provide more details on how the system integrates with existing security measures? Are there any specific security protocols or standards it adheres to?"
+  },
+  {
+   "who": "CTO",
+   "part": 11,
+   "seconds": 84,
+   "reply": "- \"plain code then keeps only the rules that hold up on data the teacher never saw.\" This statement is unclear without more context on how the rules are validated and filtered.\n\n- \"The expensive model is paid for once, not on every request.\" It's not clear how the \"expensive model\" is paid for or what constitutes an \"expensive model\" in this context.\n\n- \"The blueprint shows each kernel's figures, read from a gate receipt that GitHub's run re-derives on every change.\" This sentence is unclear about what \"figures\" are being referred to and how they are used.\n\n- \"Built by Simon Gant, AI Native Solutions. Code MIT.\" It's unclear if the MIT license applies to the entire product or just the code."
+  },
+  {
+   "who": "COO",
+   "part": 1,
+   "seconds": 133,
+   "reply": "- \"Don't trust us. Break it.\" This statement is a bit vague without clear instructions on how to break the system or what to look for.\n\n- \"GitHub's machines run them on every change.\" It's not clear what \"them\" refers to, and there's no explicit mention of which tests are run by GitHub.\n\n- \"Each number has its source one click away.\" This is a bit ambiguous. It's not clear what \"each number\" refers to, and there's no indication of where to find these sources.\n\n- \"The moving background is hidden, so the crystal is the one moving picture.\" This statement is unclear as to why the moving background was removed and what the \"crystal\" is in this context."
+  },
+  {
+   "who": "COO",
+   "part": 2,
+   "seconds": 151,
+   "reply": "- \"Its buyer walk is still owed: a local model has not yet read it as a buyer would.\" This sentence is unclear about when or if the buyer walk will be completed.\n\n- \"Memory and self-improvement are still being built; they are marked IN BUILD below, with no green light, until they have buttons too.\" It's not clear what \"green light\" refers to or what the expected timeline is for these features.\n\n- \"Watch it race the industry standard PROVEN · receipt\" - The phrase \"industry standard PROVEN · receipt\" is unclear and lacks context. What is the \"industry standard\" being referred to?\n\n- \"Honest range: LIGHT runs from 1.31× on the already-compressed image (gzip 1.26×) to 11.13× on the structured catalogue (gzip 7.97×).\" The comparison to gzip is not fully clear; it's not immediately obvious why these specific values are being compared."
+  },
+  {
+   "who": "COO",
+   "part": 3,
+   "seconds": 131,
+   "reply": "- \"Plant the seed. Liveware checks its signature, then grows the full working system right here in your browser.\" This sentence is unclear about what \"liveware\" is and how the system grows from a seed.\n\n- \"Change one byte and it refuses to grow.\" It's not clear what \"it\" refers to in this context.\n\n- \"Attack it. We'll show you every punch it stops PROVEN · receipt.\" It's unclear what \"punch\" refers to in this context.\n\n- \"Open a second tab. Watch them connect PROVEN · receipt.\" It's not clear what \"them\" refers to in this context."
+  },
+  {
+   "who": "COO",
+   "part": 4,
+   "seconds": 155,
+   "reply": "- \"Sealed means the plan and the pass mark were published on GitHub before the run; result is the outcome, published after.\" This sentence is a bit unclear. Could you specify what \"pass mark\" refers to and how it is determined?\n\n- \"Change the exam and watch.\" This is a bit vague. Could you provide more details on how to change the exam and what kind of changes are allowed?\n\n- \"The AI teaches — once. A seven-billion-parameter model on our own machine (qwen2.5:7b, no cloud) reads 40 labelled examples and writes rules like “gill colour is buff → poisonous” (one it really wrote, and one the gate kept).\" It's not clear how the model writes rules. Could you explain the process in more detail?\n\n- \"The guarantee signs. The baseline agreement was fixed before the work. It says “due” only if the rules beat the baseline by at least 8 percentage points, on the whole exam, by a clear statistical margin (a two-proportion z-test at z ≥ 1.96 — about 95% confidence that the gain is not luck); otherwise “waived”.\" The term \"baseline agreement\" is not defined. Could you clarify what this agreement entails?"
+  },
+  {
+   "who": "COO",
+   "part": 5,
+   "seconds": 125,
+   "reply": "- \"IN BUILD\" appears multiple times, but it's not clear what this means in terms of the product's maturity or when it will be fully functional.\n- \"Will prove: self-improvement that can fail, with the failures on show.\" This is a bit vague. How exactly will the failures be displayed, and how often will this self-improvement process occur?\n- \"No button yet → no receipt. Lands here as a live, held-out-data test when its gate passes.\" This is unclear. What exactly does \"its gate\" refer to, and how will users know when the gate has passed?\n- \"The same job, done faster on your own machine IN BUILD\" — It's not clear what \"the same job\" refers to in this context."
+  },
+  {
+   "who": "COO",
+   "part": 6,
+   "seconds": 147,
+   "reply": "- The exact process for rolling out this system and any potential risks or issues during the rollout are not mentioned.\n- How the system handles edge cases, such as network failures or partial data transmission, is not detailed.\n- The impact on performance, especially under high load or with large datasets, is not discussed.\n- The specific tools and methods used for security audits and continuous integration are not elaborated on."
+  },
+  {
+   "who": "COO",
+   "part": 7,
+   "seconds": 140,
+   "reply": "- The exact purpose of the \"Sealed claims\" section is not clear. What specific claims are being sealed, and why are they important?\n- The mutation testing section mentions \"witness plants a bug in every kernel,\" but it's not clear what a \"kernel\" is in this context.\n- The phrase \"The white paper — the method on one page\" is a bit vague. It would be helpful to have a direct link or more details about where to find this white paper.\n- The section on browser capabilities does not explain what \"Wave 1 tests\" are or why they are significant."
+  },
+  {
+   "who": "COO",
+   "part": 8,
+   "seconds": 146,
+   "reply": "- \"Wave 2 — memory, self-improvement, the thinking organism, structural alignment, cache reuse — is not proven on this page.\" This sentence is unclear about what exactly is missing and what the current status of Wave 2 is.\n\n- \"The guarantee's data is public classroom data. Beating a baseline there says nothing about your process until your own baseline is signed and your own exam is sat.\" This statement is missing an explanation of what constitutes a \"baseline\" and how to establish one.\n\n- \"The long version, every piece in plain English: EXPLAINER.md.\" This is a reference to an external document, but it is unclear what specific information or details are contained in the EXPLAINER.md file.\n\n- \"mint-a-department turns one painful, repetitive process into a small system you own — on your hardware, with no per-seat or per-call rent — and you pay only if a signed receipt shows it beats what you use now, on the measure you agreed before any work began.\" This statement is unclear about the exact criteria for what constitutes \"beating what you use now\" and how the measure is agreed upon."
+  },
+  {
+   "who": "COO",
+   "part": 9,
+   "seconds": 136,
+   "reply": "- \"Your numbers, our method. Staff time at the UK median wage with no on-costs added — a floor, not a top end.\" This is unclear. What are the on-costs that are not included?\n\n- \"Change any input.\" This is vague. What specific inputs can be changed, and how do they affect the calculations?\n\n- \"Intel Core i7-1255U Processor Base Power — the extra draw of in-browser AI on a laptop already in use — www.intel.com\" This is missing. The exact power consumption figure is not provided.\n\n- \"CEO Find out whether AI pays in your business on one process you choose, with one number and one signed answer.\" This is unconvincing. How does this guarantee the AI will be cost-effective for the business in the long term?"
+  },
+  {
+   "who": "COO",
+   "part": 10,
+   "seconds": 109,
+   "reply": "- \"The baseline agreement\" is not clearly defined. What exactly does it include, and how is it structured?\n\n- \"The verdict\" section mentions a \"re-runnable receipt,\" but it's not clear how often or under what conditions this can be re-run.\n\n- \"Live\" states that the system takes the \"routine share of the process,\" but it's unclear what constitutes the \"routine share\" and how it is determined.\n\n- \"The case for your board\" provides a financial comparison but doesn't specify the exact process or the share of the process that the system is expected to take."
+  },
+  {
+   "who": "COO",
+   "part": 11,
+   "seconds": 92,
+   "reply": "- \"LIVEWARE — software that grows, defends itself, and proves everything it does.\" This statement is intriguing but lacks concrete examples or explanations of how it actually works in practice.\n\n- \"The blueprint shows each kernel's figures, read from a gate receipt that GitHub's run re-derives on every change.\" It's not clear how often or under what conditions the GitHub run re-derives the figures, which could be important for understanding the reliability of the system.\n\n- \"The original footer\" — This phrase seems out of place and unclear. It's not immediately obvious what it refers to or why it's mentioned here.\n\n- \"Built by Simon Gant, AI Native Solutions. Code MIT.\" While this is clear, it would be more convincing if there were references or links to Simon Gant's credentials or AI Native Solutions' track record."
+  },
+  {
+   "who": "OWNER",
+   "part": 1,
+   "seconds": 216,
+   "reply": "- \"Don't trust us. Break it.\" This statement is a bit vague and doesn't provide clear instructions on how to start breaking the system. It would be more helpful if it included a direct link or a clear button to start the process.\n\n- \"GitHub's machines run them on every change.\" This is a technical detail that might be unclear to someone without experience with GitHub's workflow. It would be helpful to explain what \"every change\" means in this context.\n\n- \"Each number has its source one click away.\" This is a good practice, but it would be more convincing if there were actual links or more explicit instructions on how to access these sources.\n\n- \"The moving background is hidden, so the crystal is the one moving picture.\" This is a design choice, but it might be unclear why the moving background was removed. A brief explanation of the reasoning behind this change could enhance the overall clarity."
+  },
+  {
+   "who": "OWNER",
+   "part": 2,
+   "seconds": 203,
+   "reply": "- \"Its buyer walk is still owed: a local model has not yet read it as a buyer would.\" This sentence is unclear about when or if the walk will be run.\n\n- \"Memory and self-improvement are still being built; they are marked IN BUILD below, with no green light, until they have buttons too.\" It's not clear what \"green light\" refers to or what the \"buttons\" are for.\n\n- \"Open the latest gate run, open the step that starts “the four receipts re-derive”\" This is unclear without additional context or a link to the relevant page or section.\n\n- \"Start the race\" without a clear instruction on how to do so, this is unconvincing and unclear."
+  },
+  {
+   "who": "OWNER",
+   "part": 3,
+   "seconds": 210,
+   "reply": "- \"Plant the seed. Liveware checks its signature, then grows the full working system right here in your browser.\" This is a bit unclear. How exactly does the system \"grow\" in the browser? What does it mean by \"plant the seed\" in this context?\n- \"Change one byte and it refuses to grow.\" This is a bit vague. How exactly does the system detect a change in a byte? What kind of changes will it detect and what will happen if a change is detected?\n- \"Attack it. We'll show you every punch it stops PROVEN · receipt.\" This is a bit abstract. What specific types of attacks are being referred to? How are these attacks being demonstrated?\n- \"Open a second tab. Watch them connect PROVEN · receipt.\" This is a bit unclear. What exactly happens when you open a second tab? How do the two tabs connect and what does this connection look like?"
+  },
+  {
+   "who": "OWNER",
+   "part": 4,
+   "seconds": 253,
+   "reply": "- \"Sealed means the plan and the pass mark were published on GitHub before the run; result is the outcome, published after.\" This sentence is a bit unclear. Could you explain what \"sealed\" means in more detail?\n\n- \"Change the exam and watch.\" This is a bit vague. Could you provide more context on how to change the exam and what the expected outcome would be?\n\n- \"The AI teaches — once. A seven-billion-parameter model on our own machine (qwen2.5:7b, no cloud) reads 40 labelled examples and writes rules like “gill colour is buff → poisonous” (one it really wrote, and one the gate kept).\" The number of parameters (7 billion) seems very high. Could you provide more context on why such a large model is necessary?\n\n- \"The guarantee signs. The baseline agreement was fixed before the work. It says “due” only if the rules beat the baseline by at least 8 percentage points, on the whole exam, by a clear statistical margin (a two-proportion z-test at z ≥ 1.96 — about 95% confidence that the gain is not luck); otherwise “waived”.\" The term \"z ≥ 1.96\" is not immediately clear. Could you explain what this statistical test means in simpler terms?"
+  },
+  {
+   "who": "OWNER",
+   "part": 5,
+   "seconds": 199,
+   "reply": "- \"sealed test elsewhere in the estate\" - This phrase is unclear without context. What does \"elsewhere in the estate\" mean?\n\n- \"Will prove: self-improvement that can fail, with the failures on show.\" - How exactly will the failures be shown? This is not clear.\n\n- \"No button yet → no receipt. Lands here as a live, held-out-data test when its gate passes.\" - What exactly is \"its gate\"? This is not defined in the text.\n\n- \"Will prove: memory that lasts, recalls by meaning, and can't be quietly altered.\" - How will \"quietly altered\" be detected? This is not explained."
+  },
+  {
+   "who": "OWNER",
+   "part": 6,
+   "seconds": 180,
+   "reply": "- The term \"mutation-gated\" is used without explanation.\n- What exactly is the \"blueprint\" referred to in the first sentence?\n- How does the \"seed\" file build, sign, and read the seed?\n- What is the significance of the \"gate receipt\" and how is it used?"
+  },
+  {
+   "who": "OWNER",
+   "part": 7,
+   "seconds": 238,
+   "reply": "- The specific tests and their results are not clearly listed or summarized here. I would like to see a brief overview of what each test checks and the outcome of these tests.\n- The exact process of how the mutation testing is performed and the bugs it targets are not fully explained. More detail on the types of bugs and how they are introduced would be helpful.\n- The phrase \"Sealed at commit f33dcd154e\" is mentioned but not elaborated on. I would like to know what specific tests or claims are sealed at this commit.\n- The link to the GitHub repository is provided, but there is no clear instruction on how to verify the results yourself. A step-by-step guide or more detailed instructions would be useful."
+  },
+  {
+   "who": "OWNER",
+   "part": 8,
+   "seconds": 246,
+   "reply": "- \"Wave 2 — memory, self-improvement, the thinking organism, structural alignment, cache reuse — is not proven on this page.\" This part is not clear to me. What exactly does \"Wave 2\" refer to, and why is it not proven here?\n\n- \"The guarantee's data is public classroom data. Beating a baseline there says nothing about your process until your own baseline is signed and your own exam is sat.\" I'm not sure what \"your own baseline\" means in this context. Could you provide more details on what constitutes a baseline and how to set one?\n\n- \"The door does not protect stolen keys or a stolen device — that is a different layer.\" This statement is unclear. What exactly does \"the door\" refer to, and what is meant by \"a different layer\"? Could you explain this in more detail?\n\n- \"The long version, every piece in plain English: EXPLAINER.md.\" I cannot find the link or file reference for EXPLAINER.md. Could you provide a direct link or more information on where to find this document?"
+  },
+  {
+   "who": "OWNER",
+   "part": 9,
+   "seconds": 237,
+   "reply": "- \"Your process gets the same treatment: your data, your current tool as the baseline, the agreement signed before any work.\" This is unclear. How exactly will my current tool be used as a baseline, and what does \"treatment\" mean in this context?\n\n- \"Change any input.\" This is vague. What specific inputs can I change, and how do they affect the calculations?\n\n- \"The receipt measures the real figure.\" This is unconvincing. How is the \"real figure\" determined, and how can I verify its accuracy?\n\n- \"Every price from its published source, listed below.\" This is missing. The source links are not provided in this part."
+  },
+  {
+   "who": "OWNER",
+   "part": 10,
+   "seconds": 190,
+   "reply": "- \"The finished rules run on any computer\" — What does \"any computer\" mean in terms of specifications? Is there a minimum requirement mentioned?\n\n- \"The fee — and any support you choose to add — is set out in the agreement before any work\" — How is the fee calculated? Is there a specific formula or is it based on a fixed rate?\n\n- \"The board isn’t being asked to believe a vendor — only to sign a test\" — What exactly does the board need to sign? Is it a formal agreement or a test plan?\n\n- \"The page works offline once loaded\" — How long does the page remain functional offline? Is there a limit to the number of files that can be processed offline?"
+  },
+  {
+   "who": "OWNER",
+   "part": 11,
+   "seconds": 187,
+   "reply": "- \"LIVEWARE — software that grows, defends itself, and proves everything it does.\" This phrase is intriguing but unclear on how it applies to the product. Can you explain more about how this works in practice?\n\n- \"The blueprint shows each kernel's figures, read from a gate receipt that GitHub's run re-derives on every change.\" This sentence is a bit confusing. Could you provide a simpler explanation of what the blueprint and gate receipt are and how they work?\n\n- \"Built by Simon Gant, AI Native Solutions. Code MIT.\" While this is clear, it would be more convincing if there were references or testimonials from other users or experts.\n\n- \"LIVEWARE — software that grows, defends itself, and proves everything it does.\" This phrase is repeated, which might be redundant. Could you provide a unique selling point or benefit of this feature?"
+  }
+ ],
+ "finished": "2026-11-28T19:16:07.064Z",
+ "snapshotSha256": "eeccb687c241da5f41d32c8347526155d76892f5d2e57418f146e377a87f5ed8",
+ "note": "The file field was a local path; it is replaced by the page name and the SHA-256 of the exact page the walk read. Every reading is as the tool wrote it."
+}

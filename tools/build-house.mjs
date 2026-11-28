@@ -41,7 +41,7 @@ const oneliner = pick(/<p class="oneliner">[\s\S]*?<\/p>/, 'one-liner')[0];
 const board = pick(/<div class="wrap" style="padding:0">\s*<p class="sectlabel"[^>]*><b>Your run, live\.<\/b>[\s\S]*?<div class="board" id="board"><\/div>\s*<\/div>/, 'live scoreboard')[0];
 // the scoreboard's original caption stays word for word, one click away; a plain line is in view instead
 const boardCap = board.match(/<p class="sectlabel"[^>]*>[\s\S]*?<\/p>/)[0];
-const boardGlass = board.replace(boardCap, '<p class="sectlabel" style="margin-top:22px"><b>Your run, live.</b> Each card turns green when its test passes here, and red when it fails.</p>\n  <details class="fold"><summary>The original words for this box</summary><div class="legacy">' + boardCap + '</div></details>');
+const boardGlass = board.replace(boardCap, '<p class="sectlabel" style="margin-top:22px"><b>Your run, live.</b> Each card turns green when its test passes here, and red when it fails.</p>\n  <details class="fold"><summary>This box’s original description, word for word</summary><div class="legacy">' + boardCap + '</div></details>');
 const starts = [...region.matchAll(/<section id="([\w-]+)"[^>]*>/g)].map((m) => ({ id: m[1], at: m.index }));
 const parts = starts.map((s, i) => { let html = region.slice(s.at, i + 1 < starts.length ? starts[i + 1].at : region.length); html = html.slice(0, html.lastIndexOf('</section>') + 10).trim(); return { id: s.id, html, title: text((html.match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/) || [, s.id])[1]) }; });
 const hero = parts.find((p) => p.id === 'hero');
@@ -64,7 +64,7 @@ if (inBuild !== (OLD.match(/<span class="tag build">IN BUILD<\/span>/g) || []).l
 const buildingHtml = `<div class="stack reveal" id="in-build">${building.map((t, i) => `<div class="srow gold"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(t)}</b><span class="tag gd">in build · no button yet</span></div></div>`).join('')}</div>`;
 const ofN = (a, b, cls) => `<span class="${cls}">${fmt(a)}</span><span class="was" style="font-size:.42em"> of ${fmt(b)}</span>`;
 const receipts = [
-  { n: ofN(passed, sealed.length, passed === sealed.length ? 'now' : 'bad'), lab: `sealed tests pass. Each was written down, with what would make it fail, before it was run. GitHub's machines run them on every change.`, src: 'receipts/wave1.json', what: 'the sealed receipts' },
+  { n: ofN(passed, sealed.length, passed === sealed.length ? 'now' : 'bad'), lab: `sealed tests pass. Each was written down, with what would make it fail, before it was run. The same tests run on GitHub's computers each time the code changes.`, src: 'receipts/wave1.json', what: 'the sealed receipts' },
   { n: ofN(killed, mutants, survived === 0 ? 'now' : 'bad'), lab: `planted breaks in its own code that its tests caught. ${baselined === 0 ? 'None were left.' : `The ${baselined === 1 ? 'one left changes nothing' : baselined + ' left change nothing'}, and the record says why.`}`, src: 'receipts/gate.json', what: 'the test of the tests' },
   { n: `<span class="wait">${inBuild}</span>`, lab: 'parts are still being built, so they have no button and no receipt yet. Shown in gold, never painted green.', src: '#wave2', what: 'the parts still in build' },
 ];
@@ -98,8 +98,8 @@ const walkHtml = !walk ? '<p>This page was rebuilt to the house standard on 28 N
 
 const fold = (summary, body, id) => `<details class="fold" id="${id}"><summary>${esc(summary)}</summary><div class="legacy">${body}</div></details>`;
 const folds = [fold('The original opening', `<div class="was-brand">${brandKept.trim()}</div>\n${heroFolded}`, 'fold-hero')]
-  .concat(parts.filter((p) => p.id !== 'hero').map((p) => fold(p.title, p.id === 'start' ? p.html + '\n' + oneliner : p.html, 'fold-' + p.id)))
-  .concat([fold('The original footer', footer, 'fold-footer')]).join('\n');
+  .concat(parts.filter((p) => p.id !== 'hero').map((p) => fold(p.title.replace(/\s*PROVEN · receipt$/, ' (proven, with a receipt)').replace(/\s*IN BUILD$/, ' (in build)'), p.id === 'start' ? p.html + '\n' + oneliner : p.html, 'fold-' + p.id)))
+  .concat([fold('The original footer: credits and licence', footer, 'fold-footer')]).join('\n');
 const jump = links.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('');
 
 const LOCAL_CSS = `
@@ -153,7 +153,7 @@ ${preBody}
 <section class="pad" id="receipts">
   <div class="wrap">
     <p class="kline reveal">Measured, not claimed</p>
-    <h2 class="claim reveal">Read from its own receipts. <b>Each number has its source one click away.</b></h2>
+    <h2 class="claim reveal">Read from its own receipts. <b>Press “receipt” under a number to open the file it comes from.</b></h2>
     <div class="stats">${receiptsHtml}</div>
     <p class="sub reveal">Still being built, named here so nothing unfinished is hidden:</p>
     ${buildingHtml}
@@ -167,7 +167,7 @@ ${preBody}
     <ol class="steps-now reveal">
       <li>Press <b>Run every test</b> in the box below. It runs here, on your computer.</li>
       <li>Watch each card turn green or red. A failure is shown, never hidden.</li>
-      <li>Open any test further down and try to break it.</li>
+      <li>Open any test further down and try to break it: change a byte of the seed, flood the door, or send a fake peer. Each attack should be refused, and the page shows whether it was.</li>
     </ol>
     <p class="sub reveal">The full guide is in <a href="#start">Start here</a>, further down.</p>
   </div>
@@ -215,9 +215,9 @@ ${boardGlass}</div></div>
       <p>It is supplied by ${SUPPLIER}. Support is agreed per deployment, in each deployment's agreement.</p>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
-      <p>This page was rebuilt to the house standard. Every part of the old page is below, one click away.</p>
+      <p>This page was rebuilt to the house standard, the layout every page of this estate now shares. Every part of the old page is below, one click away.</p>
       <p>One thing was taken out: the switch between light and dark. This page is dark only. The page script changed by one character so it runs without it.</p>
-      <p>The moving background is hidden, so the crystal is the one moving picture. The tests, the receipts and the code were not changed.</p></div></details>
+      <p>The old page had a moving pattern behind everything. It is hidden now, so the only moving picture is the crystal at the top. The tests, the receipts and the code were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>
   </div>
@@ -226,7 +226,7 @@ ${boardGlass}</div></div>
 <section class="pad alt" id="full">
   <div class="wrap">
     <p class="kline reveal">Every detail is still here</p>
-    <h2 class="claim reveal">Every test and every part in full. <b>One click opens each.</b></h2>
+    <h2 class="claim reveal">Every test and every part of the old page, in full. <b>Press a title to open it.</b></h2>
 ${folds}
   </div>
 </section>
